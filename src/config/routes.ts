@@ -64,8 +64,6 @@ export const routes = {
   otherRules: () => "/other-rules",
 
   agent: (sub = "") => `/agent${sub}`,
-  superagent: (sub = "") => `/superagent${sub}`,
-  areaManager: (sub = "") => `/area_manager${sub}`,
 } as const;
 
 /** Parses the [id] segment of /game/[id]: "sweet-bonanza-<40 hex>" or a bare id. */

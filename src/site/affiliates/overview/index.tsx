@@ -1,278 +1,184 @@
-import { useState, useEffect } from "react";
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import { ArrowRight, Check, Coins, Copy, Link2, Share2, TrendingUp, Users, Wallet } from "lucide-react";
 import { useTranslations } from "@/context/I18nContext";
+import { useLocation } from "@/router";
 import { userState } from "@/state/userState";
-import { Copy, Settings, ExternalLink, Play, Volume2, Maximize, MoreVertical, PictureInPicture } from "lucide-react";
-import { toast } from "@/helpers/toast";
-import { ASSET_BASE_URL } from "@/config/constants";
-import { capitalize } from "@/helpers/capitalize";
+import { loginOpenedState } from "@/state/loginOpenedState";
+import { registerOpenedState } from "@/state/registerOpenedState";
+import { REFERRAL_DEFAULT_RATE } from "@/api/referral/apiReferral";
+import { formatMoney, useReferral } from "../ReferralContext";
+
+function Stat({ icon, label, value, onClick }: { icon: ReactNode; label: string; value: string; onClick?: () => void }) {
+  const body = (
+    <>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-[#ffd36b]">{icon}</span>
+      <span className="min-w-0">
+        <span className="block text-[12px] text-white/55">{label}</span>
+        <span className="block truncate text-[18px] font-extrabold text-white">{value}</span>
+      </span>
+    </>
+  );
+  const cls = "flex items-center gap-3 rounded-2xl border border-white/5 bg-[#0f212e] p-3.5 text-start";
+  return onClick ? (
+    <button type="button" onClick={onClick} className={`${cls} transition-colors hover:border-[#f3b52d]/40`}>
+      {body}
+    </button>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+}
 
 export default function Overview() {
-  const t = useTranslations("Affiliate");
-  const toastT = useTranslations("ToastMessages");
-  const [affiliateLink, setAffiliateLink] = useState("");
+  const t = useTranslations("Referral");
+  const location = useLocation();
+  const user = userState.value;
+  const { summary, currency } = useReferral();
+  const [link, setLink] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const referCode = summary?.referCode ?? user?.referCode;
+  const rate = summary?.rate ?? REFERRAL_DEFAULT_RATE;
+  const isAgent = !!user?.isAgent;
 
   useEffect(() => {
-    if (userState.value?.referCode) {
-      const link = `${window.location.protocol}//${window.location.host}?ref=${userState.value.referCode}`;
-      setAffiliateLink(link);
-    }
-  }, [userState.value?.referCode]);
+    setLink(referCode ? `${window.location.origin}/?ref=${encodeURIComponent(referCode)}` : "");
+  }, [referCode]);
 
-  const handleCopyLink = () => {
-    if (affiliateLink) {
-      navigator.clipboard.writeText(affiliateLink);
-      toast.info(toastT("info.promotion_copied", { text: affiliateLink }));
+  const copy = async () => {
+    if (!link) return;
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // clipboard blocked: the link is still selectable in the box
     }
   };
 
-  const exclusiveAdvantages = [
-    {
-      icon: <img src={`${ASSET_BASE_URL}/images/icons/payout.svg`} alt="instant-payout" className="min-w-[40px] min-h-[40px] object-contain" />,
-      title: t("Instant Payout"),
-      description: t("InstantPayoutDesc"),
-    },
-    {
-      icon: <img src={`${ASSET_BASE_URL}/images/icons/lifetime.png`} alt="lifetime-commission" className="min-w-[40px] min-h-[40px] object-contain" />,
-      title: t("Lifetime Commission"),
-      description: t("LifetimeCommissionDesc"),
-    },
-    {
-      icon: <img src={`${ASSET_BASE_URL}/images/icons/percentage.png`} alt="market-leading-player-value" className="min-w-[40px] min-h-[40px] object-contain" />,
-      title: t("Market Leading Player Value"),
-      description: t("MarketLeadingDesc"),
-    },
-    {
-      icon: <img src={`${ASSET_BASE_URL}/images/icons/customise.png`} alt="customise-your-commission" className="min-w-[40px] min-h-[40px] object-contain" />,
-      title: t("Customise Your Commission"),
-      description: t("CustomiseCommissionDesc"),
-    },
-    {
-      icon: <img src={`${ASSET_BASE_URL}/images/icons/local-currency.png`} alt="crypto-local-currencies" className="min-w-[40px] min-h-[40px] object-contain" />,
-      title: t("Crypto & Local Currencies"),
-      description: t("CryptoLocalCurrenciesDesc"),
-    },
-    {
-      icon: <img src={`${ASSET_BASE_URL}/images/icons/multi-language.png`} alt="24x7-multi-language-support" className="min-w-[40px] min-h-[40px] object-contain" />,
-      title: t("24x7 Multi Language Support"),
-      description: t("MultiLanguageSupportDesc"),
-    },
+  const steps = [
+    { icon: <Share2 size={18} />, title: t("step1_title"), text: referCode ? t("step1_text", { code: referCode }) : t("step1_text_guest") },
+    { icon: <TrendingUp size={18} />, title: t("step2_title"), text: t("step2_text") },
+    { icon: <Coins size={18} />, title: t("step3_title"), text: t("step3_text", { rate: String(rate) }) },
   ];
+  const rules = [t("rule_cash"), t("rule_losing"), t("rule_monthly"), t("rule_approval"), t("rule_lifetime")];
 
   return (
-    <div className="flex flex-col p-6 gap-6">
-      {/* Video and Content Grid */}
-      <div className="grid md:grid-cols-2 grid-cols-1 gap-4 w-full h-full">
-        {/* Overview Section */}
-        <div className="flex flex-col gap-4 w-full h-full">
-          <h2 className="text-white text-[20px] font-semibold">{t("Overview")}</h2>
-          <p className="text-white text-[16px] leading-[24px]">
-            {t("OverviewDesc")}
-          </p>
+    <div className="flex flex-col gap-5">
+      <section className="relative overflow-hidden rounded-3xl border border-[#f3b52d]/25 bg-[radial-gradient(120%_120%_at_100%_0%,rgba(243,181,45,0.18),transparent_55%),radial-gradient(90%_90%_at_0%_100%,rgba(61,220,151,0.10),transparent_60%),#0f212e] p-5 md:p-8">
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#ffd36b]">{t("hero_kicker")}</p>
+        <h2 className="mt-2 max-w-[640px] text-[26px] font-black leading-tight text-white md:text-[34px]">
+          {t("hero_title", { rate: String(rate) })}
+        </h2>
+        <p className="mt-3 max-w-[620px] text-[15px] leading-relaxed text-white/70">{t("hero_sub", { rate: String(rate) })}</p>
 
-          {/* Statistics */}
-          <div className="grid grid-cols-3 gap-4 w-full h-full">
-            <div className="flex flex-col gap-2">
-              <span className="text-white text-[32px] font-semibold">36.8M</span>
-              <span className="text-white text-[14px]">{t("Worldwide Customers")}</span>
-            </div>
-            <div className="flex flex-col gap-2">
-              <span className="text-white text-[32px] font-semibold">44</span>
-              <span className="text-white text-[14px]">{t("Payment Methods")}</span>
-            </div>
-            <div className="flex flex-col gap-2">
-              <span className="text-white text-[32px] font-semibold">16</span>
-              <span className="text-white text-[14px]">{t("Languages Supported")}</span>
-            </div>
-          </div>
-
-          {/* Affiliate Link */}
-          <div className="flex flex-col gap-2">
-            <span className="text-white text-[14px] font-medium">{t("Affiliate Link")}</span>
-            <div className="flex items-center gap-2 bg-[var(--background)] rounded-lg px-4 h-[44px] border border-[var(--background-secondary)]">
+        {isAgent ? (
+          <p className="mt-5 rounded-xl bg-white/5 px-4 py-3 text-[13px] text-white/70">{t("agent_note")}</p>
+        ) : user?.id ? (
+          <div className="mt-6 max-w-[640px]">
+            <label htmlFor="referral-link" className="text-[13px] font-bold text-white/80">
+              <Link2 size={14} className="me-1.5 inline" />
+              {t("your_link")}
+            </label>
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
               <input
-                type="text"
-                value={affiliateLink}
+                id="referral-link"
                 readOnly
-                className="flex-1 h-full bg-transparent text-white text-[14px] outline-none"
+                dir="ltr"
+                value={link}
+                onFocus={(e) => e.currentTarget.select()}
+                className="h-12 min-w-0 flex-1 rounded-xl border border-white/10 bg-[#0b1822] px-4 font-mono text-[14px] text-white outline-none focus:border-[#f3b52d]/60"
               />
               <button
-                onClick={handleCopyLink}
-                className="p-2 h-full rounded transition-colors"
+                type="button"
+                onClick={copy}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,#ffd36b,#f3b52d)] px-5 text-[14px] font-extrabold text-[#1d1403] transition-[filter] hover:brightness-105"
               >
-                <Copy className="w-4 h-4 text-white" />
+                {copied ? <Check size={17} strokeWidth={3} /> : <Copy size={17} />}
+                {copied ? t("copied") : t("copy")}
               </button>
             </div>
+            <p className="mt-2 text-[12px] text-white/50">{t("share_hint")}</p>
           </div>
-        </div>
-
-        {/* Right: Video Player */}
-        <div className="relative flex flex-col gap-2 w-full h-full rounded-lg overflow-hidden">
-          <img
-            src={`${ASSET_BASE_URL}/images/icons/videoimg.png`}
-            alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="relative rounded-lg overflow-hidden aspect-video flex flex-col items-between border border-[var(--background-secondary)]">
-            {/* Top Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#FFFFFF0A]">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center">
-                  <img src={`${ASSET_BASE_URL}/images/icons/face.png`} alt="user" className="w-full h-full object-cover" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-white bg-[var(--background)] text-[14px] font-medium">{capitalize(process.env.NEXT_PUBLIC_SITE_NAME)} Affiliate Program</span>
-                  <span className="text-white/60 bg-[var(--background)] text-[12px]">Creative Department</span>
-                </div>
-              </div>
-              <button className="p-1 hover:bg-[var(--background)] rounded transition-colors">
-                <MoreVertical className="w-5 h-5 text-white" />
-              </button>
-            </div>
-            <div className="flex-1 flex items-center justify-center">
-
-            </div>
-
-            {/* Bottom Control Bar */}
-            <div className="px-4 py-3 flex items-center  justify-between border-t border-[#FFFFFF0A]">
-              {/* Left Controls */}
-              <div className="flex items-center gap-3">
-                <button className="w-8 h-8 flex items-center justify-center hover:bg-[var(--background-secondary)] rounded transition-colors">
-                  <Play className="w-4 h-4 text-white" fill="white" />
-                </button>
-                <div className="flex items-center gap-2">
-                  <span className="bg-[#2A2A2A] text-white text-[12px] px-2 py-1 rounded">01:40</span>
-                  <div className="w-32 h-1 bg-[#2A2A2A] rounded-full overflow-hidden">
-                    <div className="w-1/4 h-full bg-white rounded-full"></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Controls */}
-              <div className="flex items-center gap-2">
-                <button className="w-8 h-8 flex items-center justify-center hover:bg-[var(--background-secondary)] rounded transition-colors">
-                  <Volume2 className="w-4 h-4 text-white" />
-                </button>
-                <button className="w-8 h-8 flex items-center justify-center hover:bg-[var(--background-secondary)] rounded transition-colors">
-                  <Settings className="w-4 h-4 text-white" />
-                </button>
-                <button className="w-8 h-8 flex items-center justify-center hover:bg-[var(--background-secondary)] rounded transition-colors">
-                  <PictureInPicture className="w-4 h-4 text-white" />
-                </button>
-                <button className="w-8 h-8 flex items-center justify-center hover:bg-[var(--background-secondary)] rounded transition-colors">
-                  <Maximize className="w-4 h-4 text-white" />
-                </button>
-                <div className="w-6 h-6 flex items-center justify-center ml-2">
-                  <span className="text-white text-[14px] font-semibold">V</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Exclusive Advantages */}
-      <div className="flex flex-col gap-4">
-        <h2 className="text-white text-[24px] font-semibold">{t("Exclusive Advantages")}</h2>
-        <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
-          {exclusiveAdvantages.map((advantage, index) => (
-            <div
-              key={index}
-              className="flex gap-3 p-4 bg-[var(--background)] rounded-lg border border-[var(--background-secondary)]"
+        ) : (
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => (registerOpenedState.value = true)}
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-[linear-gradient(135deg,#ffd36b,#f3b52d)] px-6 text-[15px] font-extrabold text-[#1d1403]"
             >
-              <div className="h-full ratio-1/1 flex items-start">
-                {advantage.icon}
+              {t("register")}
+              <ArrowRight size={17} className="rtl:-scale-x-100" />
+            </button>
+            <button
+              type="button"
+              onClick={() => (loginOpenedState.value = true)}
+              className="inline-flex h-12 items-center rounded-xl border border-white/15 px-6 text-[15px] font-bold text-white hover:bg-white/5"
+            >
+              {t("login")}
+            </button>
+            <span className="text-[13px] text-white/55">{t("login_to_get_link")}</span>
+          </div>
+        )}
+      </section>
+
+      {summary && !isAgent ? (
+        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat
+            icon={<Users size={18} />}
+            label={t("stat_invited")}
+            value={String(summary.invited)}
+            onClick={() => location.route("/affiliate/players", true)}
+          />
+          <Stat
+            icon={<TrendingUp size={18} />}
+            label={t("stat_month_ggr")}
+            value={formatMoney(summary.currentMonth.ggr, currency)}
+          />
+          <Stat
+            icon={<Coins size={18} />}
+            label={t("stat_estimate")}
+            value={formatMoney(summary.currentMonth.estimate, currency)}
+          />
+          <Stat
+            icon={<Wallet size={18} />}
+            label={t("stat_available")}
+            value={formatMoney(summary.available, currency)}
+            onClick={() => location.route("/affiliate/commission", true)}
+          />
+        </section>
+      ) : null}
+
+      <section className="rounded-3xl border border-white/5 bg-[#0f212e] p-5 md:p-6">
+        <h3 className="text-[18px] font-extrabold text-white">{t("how_title")}</h3>
+        <ol className="mt-4 grid gap-3 md:grid-cols-3">
+          {steps.map((step, i) => (
+            <li key={step.title} className="rounded-2xl bg-white/[0.03] p-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f3b52d]/15 text-[#ffd36b]">
+                  {step.icon}
+                </span>
+                <span className="text-[12px] font-extrabold text-white/40">{i + 1}</span>
               </div>
-              <div className="flex flex-col gap-3">
-                <h3 className="text-white text-[16px] font-medium">{advantage.title}</h3>
-                <p className="text-white text-[14px] leading-[20px]">{advantage.description}</p>
-              </div>
-            </div>
+              <p className="mt-3 text-[15px] font-extrabold text-white">{step.title}</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-white/65">{step.text}</p>
+            </li>
           ))}
-        </div>
-      </div>
+        </ol>
+      </section>
 
-      {/* Commission Rules */}
-      <div className="flex flex-col gap-4">
-        <h2 className="text-white text-[24px] font-semibold">{t("Commission Rules")}</h2>
-        <p className="text-white text-[16px] leading-[24px]">
-          {t("CommissionRulesDesc")}
-        </p>
-
-        <div className="grid md:grid-cols-3 grid-cols-1 gap-4 mt-4">
-          {/* Casino */}
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-[var(--background-secondary)] flex items-center justify-center">
-                <span className="text-white text-[20px]">
-                  <img src={`${ASSET_BASE_URL}/images/icons/casino.png`} alt="casino" className="w-full h-full object-cover" />
-                </span>
-              </div>
-              <h3 className="text-white text-[16px] font-medium">{t("Casino")}</h3>
-            </div>
-            <p className="text-white text-[14px] leading-[20px]">
-              {t("CasinoCommissionDesc")}
-            </p>
-            <div className="bg-[var(--background)] rounded p-3 mt-2">
-              <code className="text-white text-[12px] font-mono">
-                (Edge as decimal * wagered / 2) * commission rate
-              </code>
-            </div>
-          </div>
-
-          {/* Sportsbook */}
-          <div className="flex flex-col gap-3 md:pl-4 pt-2 md:pt-0 border-t-[2px] md:border-t-0 md:border-l-[2px] border-[var(--bar-background-color)]">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-[var(--background-secondary)] flex items-center justify-center">
-                <span className="text-white text-[20px]">
-                  <img src={`${ASSET_BASE_URL}/images/icons/sportsbook.png`} alt="sportsbook" className="w-full h-full object-cover" />
-                </span>
-              </div>
-              <h3 className="text-white text-[16px] font-medium">{t("Sportsbook")}</h3>
-            </div>
-            <p className="text-white text-[14px] leading-[20px]">
-              {t("SportsbookCommissionDesc")}
-            </p>
-            <div className="bg-[var(--background)] rounded p-3 mt-2">
-              <code className="text-white text-[12px] font-mono">
-                (0.03 * wagered / 2) * commission rate
-              </code>
-            </div>
-          </div>
-
-          {/* Poker */}
-          <div className="flex flex-col gap-3 md:pl-4 pt-2 md:pt-0 border-t-[2px] md:border-t-0 md:border-l-[2px] border-[var(--bar-background-color)]">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-[var(--background-secondary)] flex items-center justify-center">
-                <span className="text-white text-[20px]">
-                  <img src={`${ASSET_BASE_URL}/images/icons/poker.png`} alt="poker" className="w-full h-full object-cover" />
-                </span>
-              </div>
-              <h3 className="text-white text-[16px] font-medium">{t("Poker")}</h3>
-            </div>
-            <p className="text-white text-[14px] leading-[20px]">
-              {t("PokerCommissionDesc")}
-            </p>
-            <div className="bg-[var(--background)] rounded p-3 mt-2">
-              <code className="text-white text-[12px] font-mono">
-                Rake * commission rate
-              </code>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img src={`${ASSET_BASE_URL}/images/others/affiliate-img.png`} alt="affiliate-rules" className="h-[180px] w-full object-cover" />
-
-      {/* Templates Section */}
-      <div className="flex flex-col gap-4 mt-4">
-        <h2 className="text-white text-[24px] font-semibold">{t("Templates to Help Your Campaign Stand Out")}</h2>
-        <p className="text-white text-[16px] leading-[24px]">
-          {t("We've created digital banner templates to make it easier for you to promote your campaigns online.")}
-        </p>
-        <button className="md:w-fit w-full justify-center px-6 py-3 bg-[var(--green-color)] text-white rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center gap-2">
-          {t("Browse Templates")}
-          <ExternalLink className="w-4 h-4" />
-        </button>
-      </div>
+      <section className="rounded-3xl border border-white/5 bg-[#0f212e] p-5 md:p-6">
+        <h3 className="text-[18px] font-extrabold text-white">{t("rules_title")}</h3>
+        <ul className="mt-3 flex flex-col gap-2.5">
+          {rules.map((rule) => (
+            <li key={rule} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-white/70">
+              <Check size={16} strokeWidth={3} className="mt-0.5 shrink-0 text-[#3ddc97]" />
+              {rule}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

@@ -28,7 +28,6 @@ const getNavIcon = (key: string): string => {
     language: "/images/sidebar/language.webp",
     "vip-club": "/images/sidebar/vip-club.svg",
     affiliate: "/images/sidebar/affiliate.svg",
-    "superagent": "/images/sidebar/superagent.svg",
     "agent": "/images/sidebar/agent.svg",
     "users": "/images/sidebar/users.svg",
     "area-manager": "/images/sidebar/area-manager.svg",
@@ -127,27 +126,7 @@ export const useTablist = () => {
         },
       ];
     } else {
-      if (user?.role === "AREA_MANAGER") {
-        return [
-          {
-            title: t("Area Manager"),
-            href: "/area_manager",
-            key: "superagent",
-            icon: <Crown />,
-            navIcon: getNavIcon("superagent"),
-          },
-        ];
-      } else if (user?.role === "SUPERAGENT") {
-        return [
-          {
-            title: t("Superagent"),
-            href: "/superagent",
-            key: "superagent",
-            icon: <Crown />,
-            navIcon: getNavIcon("superagent"),
-          },
-        ];
-      } else {
+      {
         return [
           {
             title: t("Dashboard"),

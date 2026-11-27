@@ -14,14 +14,6 @@ export default function FavoritesPage() {
   const location = useLocation();
 
   useEffect(() => {
-    if (userState.value?.role === "SUPERAGENT") {
-      location.route("/superagent");
-      return;
-    }
-    if (userState.value?.role === "AREA_MANAGER") {
-      location.route("/area_manager");
-      return;
-    }
     if (userState.value?.role === "AGENT") {
       location.route("/agent");
       return;

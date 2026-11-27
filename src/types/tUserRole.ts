@@ -1,1 +1,1 @@
-export type tUserRole = "NORMAL" | "AGENT" | "ADMIN" | "SUB_USER" | "SUPERAGENT" | "AREA_MANAGER";
+export type tUserRole = "NORMAL" | "AGENT" | "ADMIN" | "SUPER_ADMIN" | "SUB_USER";

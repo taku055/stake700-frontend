@@ -1,6 +1,7 @@
 import { useLocation } from "@/router";
-import { useMemo, useCallback } from "react";
+import { useMemo, useCallback, useEffect } from "react";
 import { scrollToTop } from "@/helpers/scrollToTop";
+import { rememberRefCode } from "@/helpers/referralCode";
 
 export const REF_STORAGE_KEY = "ref";
 
@@ -34,6 +35,11 @@ export function useAffiliateNavigation() {
     () => location.query?.[REF_STORAGE_KEY],
     [location.query?.[REF_STORAGE_KEY]]
   );
+
+  // Keep the code for a later sign-up, even after the visitor leaves and comes back
+  useEffect(() => {
+    if (typeof refCode === "string") rememberRefCode(refCode);
+  }, [refCode]);
 
   const handleNavigate = useCallback(
     (path: string) => {

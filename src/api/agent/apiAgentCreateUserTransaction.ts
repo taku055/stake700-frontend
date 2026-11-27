@@ -36,10 +36,19 @@ export type tSubuserCreateTxResUser = {
   promotion: unknown | null;
 };
 
+/** What happened to the 1st/2nd/3rd-deposit offer an agent deposit earned (absent when none). */
+export type tAgentAutoOffer = {
+  code: string;
+  name: string;
+  freeSpins: number;
+  status: "applied" | "saved" | "already-claimable";
+};
+
 export type tSubuserCreateTxRes = {
   agent: tBalance;
   user: tSubuserCreateTxResUser;
   userStatistics: tTransactionStatistics;
+  autoOffer?: tAgentAutoOffer;
 };
 
 /** Maps transaction response `user` into `tLedger` for UI/state that expects ledger rows. */

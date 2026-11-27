@@ -9,8 +9,6 @@ export const revalidate = 3600;
 /** Private areas (dashboards, payments, account flows) are kept out of the index. */
 const PRIVATE = [
   "/agent",
-  "/superagent",
-  "/area_manager",
   "/affiliate",
   "/my-bets",
   "/favorites",

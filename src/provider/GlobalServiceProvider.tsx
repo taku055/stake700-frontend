@@ -378,7 +378,7 @@ export default function GlobalServiceProvider({
 
     (async () => {
       try {
-        if (role === "AGENT" || role === "SUPERAGENT") {
+        if (role === "AGENT") {
           const agent = await apiGetAgentMeBalance();
           if (cancelled) return;
           balanceState.value = agentToUserBalanceMap(agent);

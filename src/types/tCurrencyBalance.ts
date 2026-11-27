@@ -2,7 +2,7 @@ export type tCurrencyBalance = {
   id: number;
   currency: string;
   amount: number;
-  /** Present on agent / superagent `cashDetails` rows from the API */
+  /** Present on agent `cashDetails` rows from the API */
   agentId?: string;
 };
 

@@ -87,10 +87,22 @@ export default function CreateTransactionModal({
       );
       onCreated(balance);
       toast.success(toastT("success.transaction_created"));
+      const offer = balance.autoOffer;
+      if (offer) {
+        const key =
+          offer.status === "applied" ? "offer_applied" : offer.status === "saved" ? "offer_saved" : "offer_waiting";
+        toast.info(t(key, { name: offer.name || offer.code }));
+      }
     } catch (ex) {
       if (axios.isAxiosError(ex)) {
         console.error(ex.response);
-        toast.error(ex.response?.data?.message?.message);
+        // Errors come back as { error, message } (message is the text)
+        const data = ex.response?.data as { message?: unknown } | undefined;
+        const message =
+          typeof data?.message === "string"
+            ? data.message
+            : (data?.message as { message?: string } | undefined)?.message;
+        toast.error(message || toastT("error.create_agent"));
       } else {
         console.error(ex);
         toast.error(toastT("error.create_agent"));

@@ -91,12 +91,8 @@ export default function LoginDialog({ isOpen, onClose }: ILoginComponentProps) {
         toast.success(t("successfully_logged_in"));
         handleClose();
         setLoading(false);
-        if (res.user.role === "SUPERAGENT") {
-          location.route("/superagent");
-        } else if (res.user.role === "AGENT") {
+        if (res.user.role === "AGENT") {
           location.route("/agent");
-        } else if (res.user.role === "AREA_MANAGER") {
-          location.route("/area_manager");
         }
       } catch (ex) {
         if (axios.isAxiosError(ex) && ex.response?.status === 401) {

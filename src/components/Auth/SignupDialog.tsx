@@ -27,6 +27,7 @@ import {
   authLinkButton,
 } from "./AuthShell";
 import { ResendVerificationButton, RESEND_COOLDOWN_SECONDS } from "./ResendVerificationButton";
+import { forgetRefCode, recallRefCode } from "@/helpers/referralCode";
 
 interface ISignupComponentProps {
   isOpen: boolean;
@@ -139,7 +140,7 @@ export default function SignupDialog({ isOpen, onClose }: ISignupComponentProps)
           email: email.trim(),
           password,
           userName: userName.trim(),
-          referCode: refCode || null,
+          referCode: (typeof refCode === "string" && refCode) || recallRefCode() || null,
           firstName: optional(firstName),
           lastName: optional(lastName),
           middleName: optional(middleName),
@@ -148,6 +149,7 @@ export default function SignupDialog({ isOpen, onClose }: ISignupComponentProps)
         });
 
         // Account created, but no session until the email link is confirmed.
+        forgetRefCode();
         dismissMobileKeyboard();
         setSentTo({ email: res.email || email.trim(), emailSent: res.emailSent !== false });
       } catch (ex) {
