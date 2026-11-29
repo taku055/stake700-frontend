@@ -175,6 +175,7 @@ export default function CatalogPage({
           key={`${section}-${category?.slug ?? "all"}-${provider?.id ?? ""}`}
           isCustom={!!category?.isCustom}
           category={category?.category as string}
+          keyword={category?.keyword}
           gameType={provider ? null : gameType}
           provider={providerFilter}
           onTotalChange={setTotal}

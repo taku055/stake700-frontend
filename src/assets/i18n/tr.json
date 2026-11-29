@@ -2388,7 +2388,20 @@
     "cat_poker": "Canlı Poker",
     "cat_asian_games": "Asya Oyunları",
     "cat_dice": "Zar Oyunları",
-    "cat_high_stakes": "VIP & Yüksek Bahisli"
+    "cat_high_stakes": "VIP & Yüksek Bahisli",
+    "theme_olympus": "Olympus Slotları",
+    "theme_bonanza": "Bonanza Slotları",
+    "theme_candy": "Şeker Slotları",
+    "theme_egypt": "Mısır Slotları",
+    "theme_dragon": "Ejderha Slotları",
+    "theme_gold": "Altın Slotları",
+    "theme_lucky": "Şans Slotları",
+    "theme_joker": "Joker Slotları",
+    "theme_gems": "Mücevher Slotları",
+    "theme_fishing": "Balıkçılık Slotları",
+    "theme_aztec": "Aztek Slotları",
+    "theme_christmas": "Noel Slotları",
+    "theme_buffalo": "Bizon Slotları"
   },
   "EmailVerification": {
     "check_inbox_title": "Gelen kutunuzu kontrol edin",
@@ -2458,7 +2471,7 @@
   "Seo": {
     "site_description": "{site}; online slot, canlı casino oyunları ve spor bahisleri sunan bir kripto casino sitesidir. Bitcoin veya USDT ile para yatırın, ücretsiz dönüş ve günlük nakit iade kazanın.",
     "home_title": "{site} – Kripto Casino: Bitcoin Slot, Canlı Casino ve Spor Bahisleri",
-    "home_description": "{site} üzerinde Bitcoin ve USDT ile online slot, canlı rulet, blackjack ve spor bahisleri oynayın. Ücretsiz dönüş, günlük nakit iade ve VIP ödülleri.",
+    "home_description": "{site} online kripto casino: Gates of Olympus ve Sweet Bonanza gibi binlerce slot, canlı rulet, blackjack ve Bitcoin ile USDT'li spor bahisleri. Ücretsiz dönüş ve günlük nakit iade.",
     "casino_title": "Online Slot ve Casino Oyunları – Bitcoin ile Oynayın",
     "casino_description": "{site} üzerinde gerçek parayla online slot oynayın: en iyi sağlayıcılardan Megaways, jackpot, bonus satın alma ve yeni çıkan oyunlar. Kripto ile para yatırma, ücretsiz dönüş ve nakit iade.",
     "casino_all_title": "Tüm Slot ve Casino Oyunları",
@@ -2513,7 +2526,13 @@
     "game_section_label": "Kategori",
     "home": "Ana Sayfa",
     "bonus_terms_title": "Bonus Şartları ve Koşulları",
-    "bonus_terms_description": "{site} üzerindeki bonuslar, ücretsiz dönüşler, çevrim şartı, nakit iade ve VIP ödülleri için tüm kurallar."
+    "bonus_terms_description": "{site} üzerindeki bonuslar, ücretsiz dönüşler, çevrim şartı, nakit iade ve VIP ödülleri için tüm kurallar.",
+    "theme_title": "{theme} – Online Oynanacak {count} Oyun",
+    "theme_title_plain": "{theme} – Kripto ile Online Oynayın",
+    "theme_description": "{site} üzerinde {theme} oynayın: {examples} ve daha fazlası. Bitcoin veya USDT ile gerçek parayla slotlar, ücretsiz dönüş ve günlük nakit iade.",
+    "game_title_slot": "{game} Slot{by} – Online Oynayın",
+    "game_title_live": "{game}{by} – Canlı Casino",
+    "game_description_slot": "{game}{by} slotunu {site} casinoda online oynayın. Masaüstünde ve mobilde Bitcoin veya USDT ile gerçek parayla oynayın; ücretsiz dönüş ve günlük nakit iade cabası."
   },
   "BonusTerms": {
     "kicker": "Promosyonlar",

@@ -2388,7 +2388,20 @@
     "cat_poker": "Live Poker",
     "cat_asian_games": "Asian Games",
     "cat_dice": "Dice Games",
-    "cat_high_stakes": "VIP & High Stakes"
+    "cat_high_stakes": "VIP & High Stakes",
+    "theme_olympus": "Olympus Slots",
+    "theme_bonanza": "Bonanza Slots",
+    "theme_candy": "Candy & Sweets Slots",
+    "theme_egypt": "Egypt Slots",
+    "theme_dragon": "Dragon Slots",
+    "theme_gold": "Gold Slots",
+    "theme_lucky": "Lucky Slots",
+    "theme_joker": "Joker Slots",
+    "theme_gems": "Gem & Diamond Slots",
+    "theme_fishing": "Fishing Slots",
+    "theme_aztec": "Aztec Slots",
+    "theme_christmas": "Christmas Slots",
+    "theme_buffalo": "Buffalo Slots"
   },
   "EmailVerification": {
     "check_inbox_title": "Check your inbox",
@@ -2458,7 +2471,7 @@
   "Seo": {
     "site_description": "{site} is a crypto casino with online slots, live dealer games and sports betting. Deposit Bitcoin or USDT, get free spins and daily cashback.",
     "home_title": "{site} – Crypto Casino: Bitcoin Slots, Live Casino & Sports Betting",
-    "home_description": "Play online slots, live roulette, blackjack and sports betting with Bitcoin and USDT at {site}. Free spins, daily cashback and VIP rewards.",
+    "home_description": "{site} online crypto casino: thousands of slots like Gates of Olympus and Sweet Bonanza, live roulette, blackjack and sports betting with Bitcoin and USDT. Free spins and daily cashback.",
     "casino_title": "Online Slots & Casino Games – Play with Bitcoin",
     "casino_description": "Play real-money online slots at {site}: Megaways, jackpots, bonus buy and new releases from top providers. Crypto deposits, free spins and cashback.",
     "casino_all_title": "All Slots & Casino Games",
@@ -2513,7 +2526,13 @@
     "game_section_label": "Category",
     "home": "Home",
     "bonus_terms_title": "Bonus Terms & Conditions",
-    "bonus_terms_description": "Full rules for bonuses, free spins, wagering, cashback and VIP rewards at {site}."
+    "bonus_terms_description": "Full rules for bonuses, free spins, wagering, cashback and VIP rewards at {site}.",
+    "theme_title": "{theme} – {count} Games to Play Online",
+    "theme_title_plain": "{theme} – Play Online with Crypto",
+    "theme_description": "Play {theme} at {site}: {examples} and more. Real-money slots with Bitcoin or USDT, free spins and daily cashback.",
+    "game_title_slot": "{game} Slot{by} – Play Online",
+    "game_title_live": "{game}{by} – Live Casino",
+    "game_description_slot": "Play the {game} slot{by} online at {site} casino. Real-money play with Bitcoin or USDT on desktop and mobile, plus free spins and daily cashback."
   },
   "BonusTerms": {
     "kicker": "Promotions",

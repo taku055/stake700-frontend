@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import type { tProvider } from "@/types/tProvider";
 import type { tGame } from "@/types/tGame";
 import type { tCustomGame } from "@/types/tCustomGame";
@@ -8,12 +9,23 @@ import type { tLedgerPromotion } from "@/types/tUserLedger";
 
 /**
  * Server-side reads for routing and metadata (provider slugs, game titles).
- * Uses fetch caching so pages don't hit the backend on every request.
+ *
+ * Answers are kept in memory for FRESH_MS so pages don't hit the backend on
+ * every request, and never longer: when the backend is down, pages render
+ * without its data instead of showing old game lists that can't be played.
+ * (Next's fetch cache is not used for this reason: it keeps serving the last
+ * good copy, even across restarts, for as long as the backend stays down.)
  */
 const API = `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1`;
-const REVALIDATE = 300;
+const FRESH_MS = 60_000;
+/** After a connection failure, skip the backend this long so pages don't each wait for the timeout. */
+const DOWN_MS = 10_000;
+const MAX_ENTRIES = 500;
 /** Give up quickly so a slow/down backend never stalls page rendering. */
 const TIMEOUT_MS = 5000;
+const memo = new Map<string, { at: number; value: unknown }>();
+const inflight = new Map<string, Promise<unknown>>();
+let backendDownUntil = 0;
 /** Log each failing endpoint at most once per minute. */
 const LOG_INTERVAL_MS = 60_000;
 const lastLogged = new Map<string, number>();
@@ -35,10 +47,10 @@ function logFailure(path: string, reason: string) {
   console.warn(`[server-data] ${API}${path} unavailable (${reason}); rendering without it`);
 }
 
-async function getJson<T>(path: string): Promise<T | null> {
+async function fetchJson<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${API}${path}`, {
-      next: { revalidate: REVALIDATE },
+      cache: "no-store",
       headers: { "ngrok-skip-browser-warning": "true" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -49,9 +61,34 @@ async function getJson<T>(path: string): Promise<T | null> {
     }
     return (await res.json()) as T;
   } catch (err) {
+    // Next signals "render this route dynamically" by throwing from fetch; let it through
+    unstable_rethrow(err);
+    // Unreachable or timed out: treat the whole backend as down for a moment
+    backendDownUntil = Date.now() + DOWN_MS;
     logFailure(path, errorCode(err));
     return null;
   }
+}
+
+async function getJson<T>(path: string): Promise<T | null> {
+  const now = Date.now();
+  const hit = memo.get(path);
+  if (hit && now - hit.at < FRESH_MS) return hit.value as T;
+  if (hit) memo.delete(path); // too old to show
+  if (now < backendDownUntil) return null;
+
+  // One request per path at a time, however many pages render at once
+  let pending = inflight.get(path) as Promise<T | null> | undefined;
+  if (!pending) {
+    pending = fetchJson<T>(path).finally(() => inflight.delete(path));
+    inflight.set(path, pending);
+  }
+  const value = await pending;
+  if (value !== null) {
+    memo.set(path, { at: Date.now(), value });
+    if (memo.size > MAX_ENTRIES) memo.delete(memo.keys().next().value!);
+  }
+  return value;
 }
 
 export type ProviderWithSlug = tProvider & { slug: string };
@@ -158,6 +195,8 @@ const FIRST_PAGE = 24;
 export async function getInitialGames(opts: {
   isCustom: boolean;
   category?: string;
+  /** Theme pages: name contains one of these words ("a|b") */
+  keyword?: string;
   gameType?: "SLOT" | "LIVECASINO" | null;
   provider?: string;
 }): Promise<InitialGames | undefined> {
@@ -175,6 +214,7 @@ export async function getInitialGames(opts: {
 
   const params = new URLSearchParams({ limit: String(FIRST_PAGE), offset: "0", randomOrderby: "true" });
   if (opts.category) params.set("category", opts.category);
+  if (opts.keyword) params.set("keyword", opts.keyword);
   if (opts.provider) params.set("provider", opts.provider);
   if (opts.gameType) params.set("gameType", opts.gameType);
   const res = await getJson<{ data: tGame[]; total: number }>(`/game/games?${params}`);

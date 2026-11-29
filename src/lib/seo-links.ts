@@ -1,5 +1,6 @@
 import type { Locale } from "@/config/i18n";
 import { SECTION_META, getSectionCategories, type CatalogSection } from "@/config/catalog";
+import { SLOT_THEMES, type SlotTheme } from "@/config/themes";
 import { routes } from "@/config/routes";
 import { translate } from "@/lib/seo";
 import { seoUi, topProviders } from "@/lib/seo-content";
@@ -36,6 +37,17 @@ export function categoryLinks(lang: Locale, section: CatalogSection): SeoLinkGro
         path: routes.category(section, c.slug),
       })),
     ],
+  };
+}
+
+/** Slot theme collections; `first` (e.g. a game's own themes) are listed before the rest. */
+export function themeLinks(lang: Locale, current?: string, first: SlotTheme[] = []): SeoLinkGroup {
+  const ordered = [...first, ...SLOT_THEMES.filter((t) => !first.includes(t))];
+  return {
+    title: seoUi(lang, "slot_themes"),
+    items: ordered
+      .filter((t) => t.slug !== current)
+      .map((t) => ({ name: translate(lang, `CasinoPage.${t.titleKey}`), path: routes.category("casino", t.slug) })),
   };
 }
 

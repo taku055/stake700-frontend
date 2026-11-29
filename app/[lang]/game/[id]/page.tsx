@@ -5,7 +5,8 @@ import GameInfo from "@/site/game/GameInfo";
 import { getGame, getInitialGames, getPostsForGame, getProviders } from "@/lib/server-data";
 import SeoArticle, { type SeoLinkGroup } from "@/components/Seo/SeoArticle";
 import { gameArticle, seoFill, seoSection, seoUi, siteVars } from "@/lib/seo-content";
-import { siteLinks } from "@/lib/seo-links";
+import { siteLinks, themeLinks } from "@/lib/seo-links";
+import { themesForGame } from "@/config/themes";
 import { SITE_NAME, buildMetadata, resolveLang, translate } from "@/lib/seo";
 import { JsonLd, breadcrumbLd, gameLd, type Crumb } from "@/lib/jsonld";
 import { parseGameParam, routes } from "@/config/routes";
@@ -37,6 +38,17 @@ async function loadGame(param: string) {
   return { id, game, provider };
 }
 
+/**
+ * Title / description keys by game type: slots say "Slot" (what people type: "gates of olympus slot"),
+ * live tables say "Live Casino". Names that already contain "slot" keep the plain title.
+ */
+function titleKey(game: tGame) {
+  if (game.gameType === "LIVECASINO") return "Seo.game_title_live";
+  if (game.gameType === "SLOT" && !/\bslots?\b/i.test(game.name)) return "Seo.game_title_slot";
+  return "Seo.game_title";
+}
+const descriptionKey = (game: tGame) => (game.gameType === "SLOT" ? "Seo.game_description_slot" : "Seo.game_description");
+
 function sectionOf(game: tGame) {
   if (game.gameType === "LIVECASINO") return { key: "Live Casino", path: routes.liveCasino() };
   if (game.gameType === "SLOT") return { key: "Casino", path: routes.casino() };
@@ -54,8 +66,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({
     lang,
     path: routes.game(game.id, game.name),
-    title: translate(lang, "Seo.game_title", { game: game.name, by: provider ? `${BY[lang]} ${provider.name}` : "" }),
-    description: translate(lang, "Seo.game_description", {
+    title: translate(lang, titleKey(game), { game: game.name, by: provider ? `${BY[lang]} ${provider.name}` : "" }),
+    description: translate(lang, descriptionKey(game), {
       game: game.name,
       by: provider ? `${BY[lang]} ${provider.name}` : "",
     }),
@@ -76,10 +88,12 @@ export default async function Page({ params }: Props) {
 
   const section = sectionOf(game);
   const sectionName = section ? translate(lang, `CasinoPage.${section.key}`) : undefined;
-  const description = translate(lang, "Seo.game_description", {
+  const description = translate(lang, descriptionKey(game), {
     game: game.name,
     by: provider ? `${BY[lang]} ${provider.name}` : "",
   });
+  // Theme collections this slot belongs to (Gates of Olympus -> Olympus slots), linked first
+  const themes = game.gameType === "SLOT" ? themesForGame(game.name) : [];
 
   const [vars, sameProvider, posts] = await Promise.all([
     siteVars(),
@@ -144,8 +158,8 @@ export default async function Page({ params }: Props) {
       />
       <SeoArticle
         lang={lang}
-        article={{ ...article, title: translate(lang, "Seo.game_title", { game: game.name, by: provider ? `${BY[lang]} ${provider.name}` : "" }) }}
-        links={[...articles, ...moreGames, siteLinks(lang)]}
+        article={{ ...article, title: translate(lang, titleKey(game), { game: game.name, by: provider ? `${BY[lang]} ${provider.name}` : "" }) }}
+        links={[...articles, ...moreGames, ...(themes.length ? [themeLinks(lang, undefined, themes)] : []), siteLinks(lang)]}
       />
     </>
   );

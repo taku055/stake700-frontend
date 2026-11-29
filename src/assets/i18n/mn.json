@@ -2388,7 +2388,20 @@
     "cat_poker": "Live покер",
     "cat_asian_games": "Азийн тоглоом",
     "cat_dice": "Шооны тоглоом",
-    "cat_high_stakes": "VIP ба өндөр бооцоо"
+    "cat_high_stakes": "VIP ба өндөр бооцоо",
+    "theme_olympus": "Олимп слотууд",
+    "theme_bonanza": "Бонанза слотууд",
+    "theme_candy": "Чихэрлэг слотууд",
+    "theme_egypt": "Египет слотууд",
+    "theme_dragon": "Луу слотууд",
+    "theme_gold": "Алтан слотууд",
+    "theme_lucky": "Азын слотууд",
+    "theme_joker": "Жокер слотууд",
+    "theme_gems": "Эрдэнийн чулуун слотууд",
+    "theme_fishing": "Загас агнуурын слотууд",
+    "theme_aztec": "Ацтек слотууд",
+    "theme_christmas": "Зул сарын слотууд",
+    "theme_buffalo": "Бизон слотууд"
   },
   "EmailVerification": {
     "check_inbox_title": "Имэйлээ шалгана уу",
@@ -2458,7 +2471,7 @@
   "Seo": {
     "site_description": "{site} бол онлайн слот, live дилертэй тоглоом болон спорт бооцоо бүхий крипто казино юм. Bitcoin эсвэл USDT ашиглан цэнэглэж, үнэгүй спин болон өдөр бүрийн кэшбэк аваарай.",
     "home_title": "{site} – Крипто казино: Bitcoin слот, Live казино ба спорт бооцоо",
-    "home_description": "{site} дээр Bitcoin болон USDT ашиглан онлайн слот, live рулет, блэкжек тоглож, спортод бооцоо тавиарай. Үнэгүй спин, өдөр бүрийн кэшбэк, VIP шагнал.",
+    "home_description": "{site} онлайн крипто казино: Gates of Olympus, Sweet Bonanza зэрэг мянга мянган слот, live рулет, блэкжек болон Bitcoin, USDT-ээр спортын бооцоо. Үнэгүй спин, өдөр бүрийн кэшбэк.",
     "casino_title": "Онлайн слот ба казиногийн тоглоом – Bitcoin ашиглан тоглоорой",
     "casino_description": "{site} дээр бодит мөнгөөр онлайн слот тоглоорой: шилдэг провайдеруудын Megaways, жекпот, бонус худалдан авах тоглоом болон шинэ гаргалтууд. Крипто цэнэглэлт, үнэгүй спин, кэшбэк.",
     "casino_all_title": "Бүх слот ба казиногийн тоглоом",
@@ -2513,7 +2526,13 @@
     "game_section_label": "Ангилал",
     "home": "Нүүр",
     "bonus_terms_title": "Бонусын нөхцөл",
-    "bonus_terms_description": "{site} дээрх бонус, үнэгүй спин, эргэлт, кэшбэк болон VIP шагналын бүрэн дүрэм."
+    "bonus_terms_description": "{site} дээрх бонус, үнэгүй спин, эргэлт, кэшбэк болон VIP шагналын бүрэн дүрэм.",
+    "theme_title": "{theme} – онлайнаар тоглох {count} тоглоом",
+    "theme_title_plain": "{theme} – крипто ашиглан онлайнаар тоглох",
+    "theme_description": "{site} дээр {theme} тоглоорой: {examples} болон бусад. Bitcoin эсвэл USDT ашиглан бодит мөнгөөр, үнэгүй спин болон өдөр бүрийн кэшбэктэй.",
+    "game_title_slot": "{game} слот{by} – Онлайнаар тоглох",
+    "game_title_live": "{game}{by} – Live казино",
+    "game_description_slot": "{game}{by} слотыг {site} казинод онлайнаар тоглоорой. Компьютер болон гар утсан дээр Bitcoin эсвэл USDT ашиглан бодит мөнгөөр тоглож, үнэгүй спин болон өдөр бүрийн кэшбэк аваарай."
   },
   "BonusTerms": {
     "kicker": "Урамшуулал",

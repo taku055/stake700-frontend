@@ -7,7 +7,7 @@ import CategoryCountsProvider from "@/site/casino/CategoryCountsProvider";
 import { buildMetadata, resolveLang, translate } from "@/lib/seo";
 import SeoArticle from "@/components/Seo/SeoArticle";
 import { pageArticle, siteVars } from "@/lib/seo-content";
-import { categoryLinks, providerLinks, siteLinks } from "@/lib/seo-links";
+import { categoryLinks, providerLinks, siteLinks, themeLinks } from "@/lib/seo-links";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = await resolveLang(params);
@@ -39,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <SeoArticle
         lang={lang}
         article={pageArticle(lang, "home", vars)}
-        links={[siteLinks(lang), categoryLinks(lang, "casino"), categoryLinks(lang, "live-casino"), providers]}
+        links={[siteLinks(lang), categoryLinks(lang, "casino"), themeLinks(lang), categoryLinks(lang, "live-casino"), providers]}
         className="mx-4 md:mx-8"
       />
     </>

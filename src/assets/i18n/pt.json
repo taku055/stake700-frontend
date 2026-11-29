@@ -2388,7 +2388,20 @@
     "cat_poker": "Poker ao vivo",
     "cat_asian_games": "Jogos asiáticos",
     "cat_dice": "Jogos de dados",
-    "cat_high_stakes": "VIP e apostas altas"
+    "cat_high_stakes": "VIP e apostas altas",
+    "theme_olympus": "Slots de Olympus",
+    "theme_bonanza": "Slots Bonanza",
+    "theme_candy": "Slots de doces",
+    "theme_egypt": "Slots do Egito",
+    "theme_dragon": "Slots de dragão",
+    "theme_gold": "Slots de ouro",
+    "theme_lucky": "Slots da sorte",
+    "theme_joker": "Slots Joker",
+    "theme_gems": "Slots de joias",
+    "theme_fishing": "Slots de pesca",
+    "theme_aztec": "Slots astecas",
+    "theme_christmas": "Slots de Natal",
+    "theme_buffalo": "Slots de búfalo"
   },
   "EmailVerification": {
     "check_inbox_title": "Verifique sua caixa de entrada",
@@ -2458,7 +2471,7 @@
   "Seo": {
     "site_description": "{site} é um cassino cripto com slots online, jogos com dealer ao vivo e apostas esportivas. Deposite Bitcoin ou USDT, ganhe rodadas grátis e cashback diário.",
     "home_title": "{site} – Cassino Cripto: Slots com Bitcoin, Cassino ao Vivo e Apostas Esportivas",
-    "home_description": "Jogue slots online, roleta ao vivo, blackjack e faça apostas esportivas com Bitcoin e USDT na {site}. Rodadas grátis, cashback diário e recompensas VIP.",
+    "home_description": "Cassino cripto online {site}: milhares de slots como Gates of Olympus e Sweet Bonanza, roleta ao vivo, blackjack e apostas esportivas com Bitcoin e USDT. Rodadas grátis e cashback diário.",
     "casino_title": "Slots Online e Jogos de Cassino – Jogue com Bitcoin",
     "casino_description": "Jogue slots online a dinheiro real na {site}: Megaways, jackpots, compra de bônus e lançamentos dos melhores provedores. Depósitos em cripto, rodadas grátis e cashback.",
     "casino_all_title": "Todos os Slots e Jogos de Cassino",
@@ -2513,7 +2526,13 @@
     "game_section_label": "Categoria",
     "home": "Início",
     "bonus_terms_title": "Termos e Condições de Bônus",
-    "bonus_terms_description": "Regras completas sobre bônus, rodadas grátis, rollover, cashback e recompensas VIP na {site}."
+    "bonus_terms_description": "Regras completas sobre bônus, rodadas grátis, rollover, cashback e recompensas VIP na {site}.",
+    "theme_title": "{theme} – {count} jogos para jogar online",
+    "theme_title_plain": "{theme} – Jogue online com cripto",
+    "theme_description": "Jogue {theme} na {site}: {examples} e mais. Slots a dinheiro real com Bitcoin ou USDT, rodadas grátis e cashback diário.",
+    "game_title_slot": "{game} Slot{by} – Jogue Online",
+    "game_title_live": "{game}{by} – Cassino ao vivo",
+    "game_description_slot": "Jogue o slot {game}{by} online no cassino {site}. Jogo a dinheiro real com Bitcoin ou USDT no computador e no celular, além de rodadas grátis e cashback diário."
   },
   "BonusTerms": {
     "kicker": "Promoções",

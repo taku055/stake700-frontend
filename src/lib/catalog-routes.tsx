@@ -10,8 +10,8 @@ import type { Locale } from "@/config/i18n";
 import { buildMetadata, resolveLang, translate } from "@/lib/seo";
 import { JsonLd, breadcrumbLd, itemListLd, type Crumb } from "@/lib/jsonld";
 import SeoArticle from "@/components/Seo/SeoArticle";
-import { categoryArticle, pageArticle, siteVars } from "@/lib/seo-content";
-import { categoryLinks, providerLinks, siteLinks } from "@/lib/seo-links";
+import { categoryArticle, pageArticle, siteVars, themeArticle } from "@/lib/seo-content";
+import { categoryLinks, providerLinks, siteLinks, themeLinks } from "@/lib/seo-links";
 
 /**
  * Page/metadata factories shared by /casino/* and /live-casino/*, so both
@@ -64,6 +64,18 @@ function CatalogJsonLd({ lang, crumbs, data }: { lang: Locale; crumbs: Crumb[]; 
   );
 }
 
+/** Up to three game names for a theme's copy, preferring names with the theme's main word. */
+function themeExamples(data: InitialGames | undefined, keyword: string): string {
+  const main = keyword.split("|")[0];
+  const names = (data?.games ?? []).map((g) => g.name.trim()).filter(Boolean);
+  const preferred = [...names.filter((n) => n.toLowerCase().includes(main)), ...names];
+  return [...new Set(preferred)].slice(0, 3).join(", ");
+}
+
+/** Theme links on casino pages only (themes are slot collections). */
+const themeLinkGroups = (lang: Locale, section: CatalogSection, current?: string) =>
+  section === "casino" ? [themeLinks(lang, current)] : [];
+
 export function sectionLobby(section: CatalogSection) {
   return {
     generateMetadata: async ({ params }: LangParams): Promise<Metadata> => {
@@ -93,7 +105,7 @@ export function sectionLobby(section: CatalogSection) {
           <SeoArticle
             lang={lang}
             article={pageArticle(lang, SEO_KEY[section].lobby, vars)}
-            links={[categoryLinks(lang, section), providers, siteLinks(lang)]}
+            links={[categoryLinks(lang, section), ...themeLinkGroups(lang, section), providers, siteLinks(lang)]}
           />
         </>
       );
@@ -136,7 +148,7 @@ export function sectionAll(section: CatalogSection) {
           <SeoArticle
             lang={lang}
             article={pageArticle(lang, SEO_KEY[section].all, vars)}
-            links={[categoryLinks(lang, section), providers]}
+            links={[categoryLinks(lang, section), ...themeLinkGroups(lang, section), providers]}
           />
         </>
       );
@@ -152,6 +164,23 @@ export function sectionCategory(section: CatalogSection) {
       const category = getCategory(section, slug);
       if (!category) return {};
       const name = translate(lang, `CasinoPage.${category.titleKey}`);
+      if (category.keyword) {
+        const data = await getInitialGames({ isCustom: false, keyword: category.keyword, gameType: category.gameType });
+        const count = data?.total;
+        return buildMetadata({
+          lang,
+          path: routes.category(section, slug),
+          title:
+            count === undefined
+              ? translate(lang, "Seo.theme_title_plain", { theme: name })
+              : translate(lang, "Seo.theme_title", { theme: name, count }),
+          description: count
+            ? translate(lang, "Seo.theme_description", { theme: name, count, examples: themeExamples(data, category.keyword) })
+            : translate(lang, "Seo.category_description", { category: name }),
+          // Only a confirmed-empty theme stays out of the index (never because the API was down)
+          noindex: count === 0,
+        });
+      }
       // Keep empty curated categories out of the index (thin content)
       const count = category.isCustom ? await getCustomCategoryCount(category.category) : null;
       const sectionName = translate(lang, `CasinoPage.${SECTION_META[section].titleKey}`);
@@ -172,6 +201,7 @@ export function sectionCategory(section: CatalogSection) {
         getInitialGames({
           isCustom: category.isCustom,
           category: category.category,
+          keyword: category.keyword,
           gameType: category.gameType,
           provider: await providersFilter(searchParams),
         }),
@@ -184,16 +214,28 @@ export function sectionCategory(section: CatalogSection) {
         ...sectionCrumbs(lang, section),
         { name: categoryName, path: routes.category(section, slug) },
       ];
-      const article = categoryArticle(lang, section, slug, {
-        ...vars,
-        category: categoryName,
-        section: translate(lang, `CasinoPage.${SECTION_META[section].titleKey}`),
-      });
+      // Theme copy needs real numbers and names; without them fall back to the generic category copy
+      const article = category.keyword && initialData?.total
+        ? themeArticle(lang, {
+            ...vars,
+            theme: categoryName,
+            count: initialData.total,
+            examples: themeExamples(initialData, category.keyword),
+          })
+        : categoryArticle(lang, section, slug, {
+            ...vars,
+            category: categoryName,
+            section: translate(lang, `CasinoPage.${SECTION_META[section].titleKey}`),
+          });
       return (
         <>
           <CatalogJsonLd lang={lang} crumbs={crumbs} data={initialData} />
           <CatalogPage section={section} slug={slug} initialData={initialData} categoryCounts={categoryCounts} />
-          <SeoArticle lang={lang} article={article} links={[categoryLinks(lang, section), providers]} />
+          <SeoArticle
+            lang={lang}
+            article={article}
+            links={[...themeLinkGroups(lang, section, slug), categoryLinks(lang, section), providers]}
+          />
         </>
       );
     },

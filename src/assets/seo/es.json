@@ -8,7 +8,8 @@
     "more_from": "Más juegos de {provider}",
     "all_provider_games": "Todos los juegos de {provider}",
     "blog_link": "Blog y reseñas de juegos",
-    "best_slots_link": "Las mejores tragamonedas del mes"
+    "best_slots_link": "Las mejores tragamonedas del mes",
+    "slot_themes": "Temáticas de tragamonedas"
   },
   "pages": {
     "home": {
@@ -497,6 +498,34 @@
       {
         "q": "¿Qué depósitos califican?",
         "a": "Las ofertas solo están disponibles para depósitos en cripto (Bitcoin o USDT) que alcancen el monto mínimo que indican los términos."
+      }
+    ]
+  },
+  "theme_template": {
+    "title": "{theme} en {site}",
+    "intro": "Esta página reúne todas las {theme} del lobby de {site}: {count} juegos, entre ellos {examples}. Podés jugarlas todas con dinero real con Bitcoin o USDT, en la compu o el celular, directo en el navegador.",
+    "sections": [
+      {
+        "h": "Por qué las {theme} son tan populares",
+        "p": [
+          "Un tema fuerte se nota en los símbolos, los sonidos y las rondas de bonificación, así que cada giro se siente parte de la misma historia. Muchos de estos juegos suman giros gratis, multiplicadores o compra de bonos, y los lanzamientos se agregan a la lista apenas los estudios los publican."
+        ]
+      },
+      {
+        "h": "Jugá {theme} en {site}",
+        "p": [
+          "Abrí cualquier juego para empezar, sin descargas. Los depósitos en cripto se acreditan rápido, tus primeros depósitos traen giros gratis y el cashback diario te devuelve parte de tus pérdidas netas en tragamonedas. Además de este tema, el lobby tiene más de {games} juegos de {providers} proveedores."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿Cuántas {theme} hay?",
+        "a": "Hoy {site} tiene {count} {theme}, entre ellas {examples}. La lista se actualiza sola cuando se agregan juegos nuevos."
+      },
+      {
+        "q": "¿Puedo jugar {theme} en el celular?",
+        "a": "Sí. Todos los juegos funcionan en el navegador del celular, en iOS y Android, con las mismas funciones que en la compu."
       }
     ]
   }

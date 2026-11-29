@@ -2319,7 +2319,20 @@
     "cat_poker": "Poker en direct",
     "cat_asian_games": "Jeux asiatiques",
     "cat_dice": "Jeux de dés",
-    "cat_high_stakes": "VIP & gros enjeux"
+    "cat_high_stakes": "VIP & gros enjeux",
+    "theme_olympus": "Machines à sous Olympus",
+    "theme_bonanza": "Machines à sous Bonanza",
+    "theme_candy": "Machines à sous bonbons",
+    "theme_egypt": "Machines à sous Égypte",
+    "theme_dragon": "Machines à sous dragon",
+    "theme_gold": "Machines à sous or",
+    "theme_lucky": "Machines à sous chance",
+    "theme_joker": "Machines à sous Joker",
+    "theme_gems": "Machines à sous diamants",
+    "theme_fishing": "Machines à sous pêche",
+    "theme_aztec": "Machines à sous aztèques",
+    "theme_christmas": "Machines à sous de Noël",
+    "theme_buffalo": "Machines à sous bison"
   },
   "EmailVerification": {
     "check_inbox_title": "Vérifiez votre boîte de réception",
@@ -2389,7 +2402,7 @@
   "Seo": {
     "site_description": "{site} est un casino crypto : machines à sous en ligne, jeux en direct et paris sportifs. Dépôts en Bitcoin ou USDT, tours gratuits et cashback quotidien.",
     "home_title": "{site} – Casino crypto : slots, live casino & paris sportifs",
-    "home_description": "Machines à sous en ligne, roulette en direct, blackjack et paris sportifs en Bitcoin et USDT sur {site}. Tours gratuits, cashback quotidien et récompenses VIP.",
+    "home_description": "Casino crypto en ligne {site} : des milliers de machines à sous comme Gates of Olympus et Sweet Bonanza, roulette en direct, blackjack et paris sportifs en Bitcoin et USDT. Tours gratuits et cashback quotidien.",
     "casino_title": "Machines à sous en ligne & jeux de casino en Bitcoin",
     "casino_description": "Machines à sous en argent réel sur {site} : Megaways, jackpots, achat de bonus et nouveautés des meilleurs studios. Dépôts crypto, tours gratuits, cashback.",
     "casino_all_title": "Toutes les machines à sous & jeux de casino",
@@ -2444,7 +2457,13 @@
     "game_section_label": "Catégorie",
     "home": "Accueil",
     "bonus_terms_title": "Conditions générales des bonus",
-    "bonus_terms_description": "Toutes les règles des bonus, tours gratuits, mises, cashback et récompenses VIP sur {site}."
+    "bonus_terms_description": "Toutes les règles des bonus, tours gratuits, mises, cashback et récompenses VIP sur {site}.",
+    "theme_title": "{theme} – {count} jeux à jouer en ligne",
+    "theme_title_plain": "{theme} – Jouer en ligne en crypto",
+    "theme_description": "Jouez aux {theme} sur {site} : {examples} et plus encore. En argent réel avec Bitcoin ou USDT, tours gratuits et cashback quotidien.",
+    "game_title_slot": "Machine à sous {game}{by} – Jouer en ligne",
+    "game_title_live": "{game}{by} – Casino en direct",
+    "game_description_slot": "Jouez à la machine à sous {game}{by} en ligne sur le casino {site}. En argent réel avec Bitcoin ou USDT sur ordinateur et mobile, avec tours gratuits et cashback quotidien."
   },
   "BonusTerms": {
     "kicker": "Promotions",

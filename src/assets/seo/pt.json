@@ -8,7 +8,8 @@
     "more_from": "Mais jogos da {provider}",
     "all_provider_games": "Todos os jogos da {provider}",
     "blog_link": "Blog e análises de jogos",
-    "best_slots_link": "Melhores slots do mês"
+    "best_slots_link": "Melhores slots do mês",
+    "slot_themes": "Temas de slots"
   },
   "pages": {
     "home": {
@@ -497,6 +498,34 @@
       {
         "q": "Quais depósitos são elegíveis?",
         "a": "As ofertas estão disponíveis apenas para depósitos em cripto (Bitcoin ou USDT) que atinjam o valor mínimo indicado nos termos."
+      }
+    ]
+  },
+  "theme_template": {
+    "title": "{theme} na {site}",
+    "intro": "Esta página reúne todos os {theme} do lobby da {site}: {count} jogos, incluindo {examples}. Todos podem ser jogados a dinheiro real com Bitcoin ou USDT, no computador ou no celular, direto no navegador.",
+    "sections": [
+      {
+        "h": "Por que os {theme} fazem sucesso",
+        "p": [
+          "Um tema forte aparece nos símbolos, nos sons e nas rodadas de bônus, então cada giro parece parte da mesma história. Muitos desses jogos também trazem rodadas grátis, multiplicadores ou compra de bônus, e os lançamentos entram na lista assim que os estúdios os publicam."
+        ]
+      },
+      {
+        "h": "Jogue {theme} na {site}",
+        "p": [
+          "Abra qualquer jogo para começar, sem download. Depósitos em cripto caem rápido, seus primeiros depósitos rendem rodadas grátis e o cashback diário devolve parte das suas perdas líquidas em slots. Além deste tema, o lobby tem mais de {games} jogos de {providers} provedores."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quantos {theme} estão disponíveis?",
+        "a": "Hoje a {site} tem {count} {theme}, incluindo {examples}. A lista se atualiza sozinha quando novos jogos são adicionados."
+      },
+      {
+        "q": "Posso jogar {theme} no celular?",
+        "a": "Sim. Todos os jogos funcionam no navegador do celular, em iOS e Android, com os mesmos recursos do computador."
       }
     ]
   }

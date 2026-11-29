@@ -2319,7 +2319,20 @@
     "cat_poker": "Живой покер",
     "cat_asian_games": "Азиатские игры",
     "cat_dice": "Игры в кости",
-    "cat_high_stakes": "VIP и высокие ставки"
+    "cat_high_stakes": "VIP и высокие ставки",
+    "theme_olympus": "Слоты Олимп",
+    "theme_bonanza": "Слоты Bonanza",
+    "theme_candy": "Сладкие слоты",
+    "theme_egypt": "Египетские слоты",
+    "theme_dragon": "Слоты с драконами",
+    "theme_gold": "Золотые слоты",
+    "theme_lucky": "Слоты на удачу",
+    "theme_joker": "Слоты Джокер",
+    "theme_gems": "Слоты с драгоценностями",
+    "theme_fishing": "Слоты про рыбалку",
+    "theme_aztec": "Слоты ацтеков",
+    "theme_christmas": "Новогодние слоты",
+    "theme_buffalo": "Слоты с бизонами"
   },
   "EmailVerification": {
     "check_inbox_title": "Проверьте почту",
@@ -2389,7 +2402,7 @@
   "Seo": {
     "site_description": "{site} – криптоказино со слотами онлайн, лайв-казино и ставками на спорт. Депозиты в Bitcoin или USDT, фриспины и ежедневный кэшбэк.",
     "home_title": "{site} – криптоказино: слоты, лайв-казино и ставки на спорт",
-    "home_description": "Играйте в слоты онлайн, лайв-рулетку, блэкджек и делайте ставки на спорт в Bitcoin и USDT на {site}. Фриспины, ежедневный кэшбэк и VIP-награды.",
+    "home_description": "Онлайн-криптоказино {site}: тысячи слотов, включая Gates of Olympus и Sweet Bonanza, лайв-рулетка, блэкджек и ставки на спорт в Bitcoin и USDT. Фриспины и ежедневный кэшбэк.",
     "casino_title": "Слоты онлайн и игры казино – играйте на биткоин",
     "casino_description": "Слоты онлайн на реальные деньги на {site}: Megaways, джекпоты, покупка бонуса и новинки от топ-провайдеров. Криптодепозиты, фриспины и кэшбэк.",
     "casino_all_title": "Все слоты и игры казино",
@@ -2444,7 +2457,13 @@
     "game_section_label": "Категория",
     "home": "Главная",
     "bonus_terms_title": "Условия бонусов",
-    "bonus_terms_description": "Полные правила бонусов, фриспинов, отыгрыша, кэшбэка и VIP-наград на {site}."
+    "bonus_terms_description": "Полные правила бонусов, фриспинов, отыгрыша, кэшбэка и VIP-наград на {site}.",
+    "theme_title": "{theme} – {count} игр онлайн",
+    "theme_title_plain": "{theme} – играть онлайн за криптовалюту",
+    "theme_description": "Играйте в {theme} на {site}: {examples} и другие. Слоты на реальные деньги в Bitcoin или USDT, фриспины и ежедневный кэшбэк.",
+    "game_title_slot": "Слот {game}{by} – играть онлайн",
+    "game_title_live": "{game}{by} – лайв-казино",
+    "game_description_slot": "Играйте в слот {game}{by} онлайн в казино {site}. Игра на реальные деньги в Bitcoin или USDT на компьютере и телефоне, фриспины и ежедневный кэшбэк."
   },
   "BonusTerms": {
     "kicker": "Акции",

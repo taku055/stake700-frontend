@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { CATALOG } from "@/config/catalog";
 import { routes } from "@/config/routes";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_HREFLANG } from "@/config/i18n";
-import { getBlogSitemap, getCustomCategoryCount, getProviders, getPublicPromotions, getTopMonths } from "@/lib/server-data";
+import { getBlogSitemap, getCustomCategoryCount, getInitialGames, getProviders, getPublicPromotions, getTopMonths } from "@/lib/server-data";
+import { SLOT_THEMES } from "@/config/themes";
 import { siteUrl } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -60,6 +61,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       CATALOG.map(async (c) => (c.isCustom && (await getCustomCategoryCount(c.category)) === 0 ? null : c)),
     )
   ).filter((c): c is (typeof CATALOG)[number] => c !== null);
+  // Slot theme pages (olympus-slots, bonanza-slots, …), skipping any confirmed empty
+  const themes = (
+    await Promise.all(
+      SLOT_THEMES.map(async (t) => {
+        const data = await getInitialGames({ isCustom: false, keyword: t.keyword, gameType: "SLOT" });
+        return data && data.total === 0 ? null : t;
+      }),
+    )
+  ).filter((t): t is (typeof SLOT_THEMES)[number] => t !== null);
 
   const entries: Entry[] = [
     ...STATIC,
@@ -68,6 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: c.tab ? 0.8 : 0.6,
       changeFrequency: "daily" as const,
     })),
+    ...themes.map((t) => ({ path: routes.category("casino", t.slug), priority: 0.7, changeFrequency: "daily" as const })),
     ...providers.map((p) => ({ path: routes.provider(p.slug), priority: 0.6, changeFrequency: "weekly" as const })),
     ...offers.map((p) => ({ path: routes.promotionOffer(p.code), priority: 0.6, changeFrequency: "weekly" as const })),
     // The newest month is served by the hub (/best-slots), so only older months are listed

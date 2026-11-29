@@ -8,7 +8,8 @@
     "more_from": "More games from {provider}",
     "all_provider_games": "All {provider} games",
     "blog_link": "Blog & game reviews",
-    "best_slots_link": "Best slots this month"
+    "best_slots_link": "Best slots this month",
+    "slot_themes": "Slot themes"
   },
   "pages": {
     "home": {
@@ -497,6 +498,34 @@
       {
         "q": "Which deposits qualify?",
         "a": "Offers are only available for crypto deposits (Bitcoin or USDT) that reach the minimum amount in the terms."
+      }
+    ]
+  },
+  "theme_template": {
+    "title": "{theme} at {site}",
+    "intro": "This page gathers every {theme} title in the {site} lobby: {count} games, including {examples}. All of them can be played for real money with Bitcoin or USDT, on desktop or mobile, straight in the browser.",
+    "sections": [
+      {
+        "h": "What makes {theme} popular",
+        "p": [
+          "A strong theme carries through the symbols, sounds and bonus rounds, so every spin feels part of the same story. Many of these games add free spins rounds, multipliers or bonus buys on top, and new releases join the list as studios publish them."
+        ]
+      },
+      {
+        "h": "Playing {theme} at {site}",
+        "p": [
+          "Open any game to start, no download needed. Crypto deposits are credited quickly, your first deposits come with free spins, and daily cashback returns part of your net slot losses. Besides this theme, the lobby holds {games}+ games from {providers} providers."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many {theme} are available?",
+        "a": "Right now {site} lists {count} {theme}, including {examples}. The list updates automatically when new games are added."
+      },
+      {
+        "q": "Can I play {theme} on my phone?",
+        "a": "Yes. Every game runs in the mobile browser on iOS and Android, with the same features as on desktop."
       }
     ]
   }

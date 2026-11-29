@@ -8,7 +8,8 @@
     "more_from": "Mehr Spiele von {provider}",
     "all_provider_games": "Alle {provider} Spiele",
     "blog_link": "Blog & Slot-Reviews",
-    "best_slots_link": "Beste Slots des Monats"
+    "best_slots_link": "Beste Slots des Monats",
+    "slot_themes": "Slot-Themen"
   },
   "pages": {
     "home": {
@@ -497,6 +498,34 @@
       {
         "q": "Welche Einzahlungen sind berechtigt?",
         "a": "Angebote gelten nur für Krypto-Einzahlungen (Bitcoin oder USDT), die den Mindestbetrag laut Bedingungen erreichen."
+      }
+    ]
+  },
+  "theme_template": {
+    "title": "{theme} bei {site}",
+    "intro": "Auf dieser Seite findest du alle {theme} der {site} Lobby: {count} Spiele, darunter {examples}. Alle lassen sich mit Bitcoin oder USDT um Echtgeld spielen, am Desktop oder mobil, direkt im Browser.",
+    "sections": [
+      {
+        "h": "Was {theme} so beliebt macht",
+        "p": [
+          "Ein starkes Thema zieht sich durch Symbole, Sounds und Bonusrunden, sodass sich jeder Spin wie ein Teil derselben Geschichte anfühlt. Viele dieser Spiele bieten zusätzlich Freispielrunden, Multiplikatoren oder Bonus-Buys, und neue Titel kommen dazu, sobald die Studios sie veröffentlichen."
+        ]
+      },
+      {
+        "h": "{theme} bei {site} spielen",
+        "p": [
+          "Öffne ein Spiel und leg los, ganz ohne Download. Krypto-Einzahlungen werden schnell gutgeschrieben, deine ersten Einzahlungen bringen Freispiele, und das tägliche Cashback erstattet einen Teil deiner Netto-Slotverluste. Neben diesem Thema bietet die Lobby über {games} Spiele von {providers} Anbietern."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie viele {theme} gibt es?",
+        "a": "Aktuell listet {site} {count} {theme}, darunter {examples}. Die Liste aktualisiert sich automatisch, wenn neue Spiele dazukommen."
+      },
+      {
+        "q": "Kann ich {theme} auf dem Handy spielen?",
+        "a": "Ja. Jedes Spiel läuft im mobilen Browser auf iOS und Android, mit denselben Funktionen wie am Desktop."
       }
     ]
   }

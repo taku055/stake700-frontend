@@ -4,6 +4,8 @@
  * and legacy-URL redirects. Must stay free of browser APIs.
  */
 
+import { getTheme, themeCategory } from "./themes";
+
 export type CatalogSection = "casino" | "live-casino";
 
 /** Query param for the provider filter on listing pages: ?providers=id1,id2 */
@@ -25,6 +27,8 @@ export type CatalogCategory = {
   tab?: boolean;
   /** Other backend keys that used to point here (legacy redirects) */
   aliases?: string[];
+  /** Theme pages: games whose name contains one of these words ("a|b"), see config/themes */
+  keyword?: string;
 };
 
 export const SECTION_META: Record<
@@ -88,7 +92,10 @@ export const CATALOG: CatalogCategory[] = [
 ];
 
 export function getCategory(section: CatalogSection, slug: string): CatalogCategory | undefined {
-  return CATALOG.find((c) => c.section === section && c.slug === slug);
+  const curated = CATALOG.find((c) => c.section === section && c.slug === slug);
+  if (curated || section !== "casino") return curated;
+  const theme = getTheme(slug);
+  return theme ? themeCategory(theme) : undefined;
 }
 
 export function getSectionCategories(section: CatalogSection, tabsOnly = false): CatalogCategory[] {

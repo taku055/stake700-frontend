@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/images/brand/favicons/favicon.ico" }];
   },
+  // Files in public/ default to "max-age=0", so Cloudflare would fetch every
+  // image from the origin on each request. Let browsers keep them a day and
+  // Cloudflare a week. After replacing an image under the same name, purge it
+  // in Cloudflare (Caching → Configuration → Purge Cache).
+  async headers() {
+    const cache = [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800" }];
+    return [
+      { source: "/images/:path*", headers: cache },
+      { source: "/icons/:path*", headers: cache },
+      { source: "/:file(favicon\\.ico|favicon\\.png|logo-mini\\.png|screenshot\\.png)", headers: cache },
+    ];
+  },
   webpack(config) {
     const fileLoaderRule = config.module.rules.find(
       (rule: { test?: RegExp }) => rule.test instanceof RegExp && rule.test.test(".svg"),

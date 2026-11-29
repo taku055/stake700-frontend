@@ -8,7 +8,8 @@
     "more_from": "Plus de jeux {provider}",
     "all_provider_games": "Tous les jeux {provider}",
     "blog_link": "Blog & avis de jeux",
-    "best_slots_link": "Meilleures slots du mois"
+    "best_slots_link": "Meilleures slots du mois",
+    "slot_themes": "Thèmes de machines à sous"
   },
   "pages": {
     "home": {
@@ -497,6 +498,34 @@
       {
         "q": "Quels dépôts sont éligibles ?",
         "a": "Les offres sont uniquement disponibles pour les dépôts en crypto (Bitcoin ou USDT) qui atteignent le montant minimum indiqué dans les conditions."
+      }
+    ]
+  },
+  "theme_template": {
+    "title": "{theme} sur {site}",
+    "intro": "Cette page réunit toutes les {theme} du lobby {site} : {count} jeux, dont {examples}. Tous se jouent en argent réel avec Bitcoin ou USDT, sur ordinateur ou mobile, directement dans le navigateur.",
+    "sections": [
+      {
+        "h": "Pourquoi les {theme} sont si populaires",
+        "p": [
+          "Un thème fort se retrouve dans les symboles, les sons et les tours bonus, si bien que chaque tour semble faire partie de la même histoire. Beaucoup de ces jeux ajoutent des tours gratuits, des multiplicateurs ou l'achat de bonus, et les nouveautés rejoignent la liste dès leur sortie."
+        ]
+      },
+      {
+        "h": "Jouer aux {theme} sur {site}",
+        "p": [
+          "Ouvrez n'importe quel jeu pour commencer, sans téléchargement. Les dépôts en crypto sont crédités rapidement, vos premiers dépôts donnent droit à des tours gratuits et le cashback quotidien rembourse une partie de vos pertes nettes aux machines à sous. En plus de ce thème, le lobby compte plus de {games} jeux de {providers} fournisseurs."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Combien de {theme} sont disponibles ?",
+        "a": "{site} propose actuellement {count} {theme}, dont {examples}. La liste se met à jour automatiquement lorsque de nouveaux jeux sont ajoutés."
+      },
+      {
+        "q": "Puis-je jouer aux {theme} sur mobile ?",
+        "a": "Oui. Chaque jeu fonctionne dans le navigateur mobile sur iOS et Android, avec les mêmes fonctionnalités que sur ordinateur."
       }
     ]
   }

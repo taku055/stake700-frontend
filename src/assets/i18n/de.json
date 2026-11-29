@@ -2438,7 +2438,20 @@
     "cat_poker": "Live-Poker",
     "cat_asian_games": "Asiatische Spiele",
     "cat_dice": "Würfelspiele",
-    "cat_high_stakes": "VIP & High Stakes"
+    "cat_high_stakes": "VIP & High Stakes",
+    "theme_olympus": "Olympus Slots",
+    "theme_bonanza": "Bonanza Slots",
+    "theme_candy": "Süßigkeiten-Slots",
+    "theme_egypt": "Ägypten-Slots",
+    "theme_dragon": "Drachen-Slots",
+    "theme_gold": "Gold-Slots",
+    "theme_lucky": "Glücks-Slots",
+    "theme_joker": "Joker-Slots",
+    "theme_gems": "Edelstein-Slots",
+    "theme_fishing": "Angel-Slots",
+    "theme_aztec": "Azteken-Slots",
+    "theme_christmas": "Weihnachts-Slots",
+    "theme_buffalo": "Büffel-Slots"
   },
   "EmailVerification": {
     "check_inbox_title": "Prüfe deinen Posteingang",
@@ -2508,7 +2521,7 @@
   "Seo": {
     "site_description": "{site} ist ein Krypto Casino mit Online Slots, Live-Dealer-Spielen und Sportwetten. Zahle mit Bitcoin oder USDT ein, hol dir Freispiele und tägliches Cashback.",
     "home_title": "{site} – Krypto Casino: Bitcoin Slots, Live Casino & Sportwetten",
-    "home_description": "Spiele Online Slots, Live Roulette, Blackjack und Sportwetten mit Bitcoin und USDT bei {site}. Freispiele, tägliches Cashback und VIP-Prämien.",
+    "home_description": "{site} Online-Krypto-Casino: Tausende Slots wie Gates of Olympus und Sweet Bonanza, Live Roulette, Blackjack und Sportwetten mit Bitcoin und USDT. Freispiele und tägliches Cashback.",
     "casino_title": "Online Slots & Casinospiele – mit Bitcoin spielen",
     "casino_description": "Echtgeld Online Slots bei {site}: Megaways, Jackpots, Bonus Buy und Neuheiten von Top-Anbietern. Krypto-Einzahlungen, Freispiele und Cashback.",
     "casino_all_title": "Alle Slots & Casinospiele",
@@ -2563,7 +2576,13 @@
     "game_section_label": "Kategorie",
     "home": "Startseite",
     "bonus_terms_title": "Bonusbedingungen",
-    "bonus_terms_description": "Alle Regeln zu Boni, Freispielen, Umsatz, Cashback und VIP-Belohnungen bei {site}."
+    "bonus_terms_description": "Alle Regeln zu Boni, Freispielen, Umsatz, Cashback und VIP-Belohnungen bei {site}.",
+    "theme_title": "{theme} – {count} Spiele online spielen",
+    "theme_title_plain": "{theme} – online mit Krypto spielen",
+    "theme_description": "Spiele {theme} bei {site}: {examples} und mehr. Echtgeld-Slots mit Bitcoin oder USDT, Freispiele und tägliches Cashback.",
+    "game_title_slot": "{game} Slot{by} – online spielen",
+    "game_title_live": "{game}{by} – Live Casino",
+    "game_description_slot": "Spiele den Slot {game}{by} online im {site} Casino. Echtgeld-Spiel mit Bitcoin oder USDT am Desktop und mobil, dazu Freispiele und tägliches Cashback."
   },
   "BonusTerms": {
     "kicker": "Aktionen",

@@ -2388,7 +2388,20 @@
     "cat_poker": "Póker en vivo",
     "cat_asian_games": "Juegos asiáticos",
     "cat_dice": "Juegos de dados",
-    "cat_high_stakes": "VIP y apuestas altas"
+    "cat_high_stakes": "VIP y apuestas altas",
+    "theme_olympus": "Tragamonedas Olympus",
+    "theme_bonanza": "Tragamonedas Bonanza",
+    "theme_candy": "Tragamonedas de dulces",
+    "theme_egypt": "Tragamonedas de Egipto",
+    "theme_dragon": "Tragamonedas de dragones",
+    "theme_gold": "Tragamonedas de oro",
+    "theme_lucky": "Tragamonedas de la suerte",
+    "theme_joker": "Tragamonedas Joker",
+    "theme_gems": "Tragamonedas de gemas",
+    "theme_fishing": "Tragamonedas de pesca",
+    "theme_aztec": "Tragamonedas aztecas",
+    "theme_christmas": "Tragamonedas de Navidad",
+    "theme_buffalo": "Tragamonedas de búfalos"
   },
   "EmailVerification": {
     "check_inbox_title": "Revisá tu bandeja de entrada",
@@ -2458,7 +2471,7 @@
   "Seo": {
     "site_description": "{site} es un casino cripto con tragamonedas online, casino en vivo y apuestas deportivas. Depositá con Bitcoin o USDT, recibí giros gratis y cashback diario.",
     "home_title": "{site} – Casino cripto: slots con Bitcoin, casino en vivo y apuestas deportivas",
-    "home_description": "Jugá a tragamonedas online, ruleta en vivo, blackjack y apuestas deportivas con Bitcoin y USDT en {site}. Giros gratis, cashback diario y recompensas VIP.",
+    "home_description": "Casino cripto online {site}: miles de tragamonedas como Gates of Olympus y Sweet Bonanza, ruleta en vivo, blackjack y apuestas deportivas con Bitcoin y USDT. Giros gratis y cashback diario.",
     "casino_title": "Tragamonedas online y juegos de casino – Jugá con Bitcoin",
     "casino_description": "Jugá a tragamonedas online con dinero real en {site}: Megaways, jackpots, compra de bono y nuevos lanzamientos de los mejores proveedores. Depósitos en cripto, giros gratis y cashback.",
     "casino_all_title": "Todas las tragamonedas y juegos de casino",
@@ -2513,7 +2526,13 @@
     "game_section_label": "Categoría",
     "home": "Inicio",
     "bonus_terms_title": "Términos y condiciones de los bonos",
-    "bonus_terms_description": "Reglas completas de bonos, giros gratis, requisitos de apuesta, cashback y recompensas VIP en {site}."
+    "bonus_terms_description": "Reglas completas de bonos, giros gratis, requisitos de apuesta, cashback y recompensas VIP en {site}.",
+    "theme_title": "{theme} – {count} juegos para jugar online",
+    "theme_title_plain": "{theme} – Jugá online con cripto",
+    "theme_description": "Jugá {theme} en {site}: {examples} y más. Tragamonedas con dinero real con Bitcoin o USDT, giros gratis y cashback diario.",
+    "game_title_slot": "Tragamonedas {game}{by} – Jugá online",
+    "game_title_live": "{game}{by} – Casino en vivo",
+    "game_description_slot": "Jugá a la tragamonedas {game}{by} online en el casino {site}. Juego con dinero real con Bitcoin o USDT en la compu y el celular, además de giros gratis y cashback diario."
   },
   "BonusTerms": {
     "kicker": "Promociones",

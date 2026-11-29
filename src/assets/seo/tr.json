@@ -8,7 +8,8 @@
     "more_from": "Diğer {provider} oyunları",
     "all_provider_games": "Tüm {provider} oyunları",
     "blog_link": "Blog ve oyun incelemeleri",
-    "best_slots_link": "Bu ayın en iyi slotları"
+    "best_slots_link": "Bu ayın en iyi slotları",
+    "slot_themes": "Slot temaları"
   },
   "pages": {
     "home": {
@@ -497,6 +498,34 @@
       {
         "q": "Hangi yatırımlar teklife uygundur?",
         "a": "Teklifler yalnızca şartlarda belirtilen minimum tutara ulaşan kripto yatırımlar (Bitcoin veya USDT) için geçerlidir."
+      }
+    ]
+  },
+  "theme_template": {
+    "title": "{theme} – {site}",
+    "intro": "Bu sayfada {site} lobisindeki tüm {theme} bir arada: {examples} dahil {count} oyun. Hepsini masaüstünde veya mobilde, doğrudan tarayıcıdan Bitcoin ya da USDT ile gerçek parayla oynayabilirsiniz.",
+    "sections": [
+      {
+        "h": "{theme} neden bu kadar sevilir?",
+        "p": [
+          "Güçlü bir tema semboller, sesler ve bonus turlarının tamamında hissedilir; her dönüş aynı hikâyenin parçası gibidir. Bu oyunların çoğu ücretsiz dönüş turları, çarpanlar veya bonus satın alma da sunar ve yeni oyunlar yayımlandıkça listeye eklenir."
+        ]
+      },
+      {
+        "h": "{site} üzerinde {theme} oynayın",
+        "p": [
+          "Başlamak için herhangi bir oyunu açın, indirme gerekmez. Kripto yatırımlar hızla hesaba geçer, ilk yatırımlarınız ücretsiz dönüş kazandırır ve günlük nakit iade net slot kayıplarınızın bir kısmını geri öder. Bu temanın yanı sıra lobide {providers} sağlayıcıdan {games}+ oyun bulunur."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "{theme} kategorisinde kaç oyun var?",
+        "a": "{site} şu anda {examples} dahil {count} oyun sunuyor. Yeni oyunlar eklendikçe liste otomatik olarak güncellenir."
+      },
+      {
+        "q": "{theme} mobilde oynanabilir mi?",
+        "a": "Evet. Tüm oyunlar iOS ve Android'de mobil tarayıcıda, masaüstündeki özelliklerin aynısıyla çalışır."
       }
     ]
   }

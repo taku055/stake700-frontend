@@ -105,6 +105,15 @@ export function providerArticle(lang: Locale, vars: Vars & { provider: string; c
   return fillArticle(raw, vars);
 }
 
+/** Slot theme pages (/casino/olympus-slots, …): {theme}, {count} and {examples} are filled in. */
+export function themeArticle(
+  lang: Locale,
+  vars: Vars & { theme: string; count: number | string; examples: string },
+): SeoArticleData {
+  const raw = (content(lang).theme_template ?? CONTENT.en.theme_template) as RawArticle;
+  return fillArticle(raw, vars);
+}
+
 export function gameArticle(lang: Locale, vars: Vars & { game: string; provider: string }): SeoArticleData {
   const raw = (content(lang).game_template ?? CONTENT.en.game_template) as RawArticle;
   return fillArticle(raw, vars);

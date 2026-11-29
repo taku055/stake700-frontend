@@ -21,6 +21,8 @@ const AUTO_LOAD_PAGES = 3;
 interface CasinoGameGridProps {
   isCustom: boolean;
   category: string;
+  /** Theme pages: games whose name contains one of these words ("a|b") */
+  keyword?: string;
   provider?: string;
   gameType: "SLOT" | "LIVECASINO" | null;
   /** Reports the total number of games for the current filters (undefined while loading). */
@@ -34,6 +36,7 @@ interface CasinoGameGridProps {
 export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
   isCustom,
   category,
+  keyword,
   provider,
   gameType,
   onTotalChange,
@@ -120,6 +123,7 @@ export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
           if (offset1 === 0) {
             const meta = await apiGetGames({
               category: category,
+              keyword,
               limit: 1,
               offset: 0,
               provider,
@@ -135,6 +139,7 @@ export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
               const need = GAME_LOAD_COUNT - data.length;
               const res = await apiGetGames({
                 category: category,
+              keyword,
                 limit: need,
                 offset: 0,
                 provider,
@@ -159,6 +164,7 @@ export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
               const apiOffset = Math.max(0, offset1 - P.length);
               const res = await apiGetGames({
                 category: category,
+              keyword,
                 limit: need,
                 offset: apiOffset,
                 provider,
@@ -176,6 +182,7 @@ export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
             const apiOffset = offset1 - P.length;
             const res = await apiGetGames({
               category: category,
+              keyword,
               limit: GAME_LOAD_COUNT,
               offset: apiOffset,
               provider,
@@ -188,6 +195,7 @@ export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
         } else {
           const res = await apiGetGames({
             category: category,
+            keyword,
             limit: GAME_LOAD_COUNT,
             provider: provider,
             randomOrderby: true,
@@ -210,6 +218,7 @@ export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
     },
     [
       category,
+      keyword,
       isCustom,
       hybridEnabled,
       priorityGames,
@@ -236,7 +245,7 @@ export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
     void onLoadMore(0, "initial");
     // Only reset when route/filter inputs change — not when onLoadMore identity changes (avoids wiping the grid on load-more).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category, isCustom, provider, gameType]);
+  }, [category, keyword, isCustom, provider, gameType]);
 
   useEffect(() => {
     onTotalChange?.(initialLoading ? undefined : total);
@@ -249,7 +258,7 @@ export const CasinoGameGrid: FunctionalComponent<CasinoGameGridProps> = ({
   const canLoadMore = games.length > 0 && games.length < total;
   useEffect(() => {
     autoLoads.current = 0;
-  }, [category, isCustom, provider, gameType]);
+  }, [category, keyword, isCustom, provider, gameType]);
   useEffect(() => {
     const el = sentinelRef.current;
     if (!el || !canLoadMore || loadingMore || initialLoading || autoLoads.current >= AUTO_LOAD_PAGES) return;
