@@ -7,6 +7,7 @@ import { RTL_LANGUAGES } from "@/config/constants";
 import { useTranslations } from "@/context/I18nContext";
 import { toast } from "@/helpers/toast";
 import { getRootDomain } from "@/helpers/getRootDomain";
+import { apiContactUs } from "@/api/account/apiContactUs";
 
 export default function ContactUs() {
   const t = useTranslations("ContactUs");
@@ -18,20 +19,24 @@ export default function ContactUs() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
-
-    // TODO: Implement form submission logic
-    console.log("Form submitted:", { name, email, message });
-
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
-      // Reset form
+    try {
+      await apiContactUs({ name, email, message });
       setName("");
       setEmail("");
       setMessage("");
       toast.success(t("success_message") || "Message sent successfully");
-    }, 1000);
+    } catch (err) {
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      toast.error(
+        status === 429
+          ? t("too_many_message") || "Too many messages. Please try again later."
+          : t("error_message") || "Message could not be sent. Please try again or email us.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@/components/common/Link";
 import { parseMarkdown, type Inline } from "@/lib/markdown";
+import { isPartnerUrl } from "@/config/partners";
 
 /** Renders a Markdown post body. All text goes through React, so it is escaped. */
 
@@ -34,7 +35,7 @@ function renderInline(nodes: Inline[], keyBase = ""): ReactNode[] {
             key={key}
             href={n.href}
             target="_blank"
-            rel="nofollow noopener noreferrer"
+            rel={isPartnerUrl(n.href) ? "noopener" : "nofollow noopener noreferrer"}
             className="font-medium text-[var(--primary-color)] underline-offset-2 hover:underline"
           >
             {renderInline(n.c, `${key}-`)}

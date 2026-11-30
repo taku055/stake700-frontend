@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Link } from "@/components/common/Link";
 import { routes } from "@/config/routes";
 import { LOCALES, type Locale } from "@/config/i18n";
-import { buildMetadata, resolveLang, siteUrl, translate } from "@/lib/seo";
+import { SITE_NAME, buildMetadata, resolveLang, siteUrl, translate } from "@/lib/seo";
 import { JsonLd, absoluteUrl, breadcrumbLd } from "@/lib/jsonld";
 import { markdownExcerpt, readingMinutes } from "@/lib/markdown";
 import { seoFill, seoSection } from "@/lib/seo-content";
@@ -23,10 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = post?.translation;
   if (!post || !t) return {};
   const copy = seoSection(lang, "blog");
+  const title = t.metaTitle || t.title;
   return buildMetadata({
     lang,
     path: routes.blogPost(post.slug),
-    title: t.metaTitle || t.title,
+    title,
+    // Titles that already name the site skip the " | Site" suffix (no brand twice, shorter title)
+    absoluteTitle: title.toLowerCase().includes(SITE_NAME.toLowerCase()),
     description: t.metaDescription || t.excerpt || markdownExcerpt(t.body),
     image: post.coverImage ?? undefined,
     languages: availableLocales(post.langs),

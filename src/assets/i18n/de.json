@@ -267,7 +267,8 @@
     "question_7": "Wie kann ich Livestreams ansehen?",
     "answer_7": "Livestreams sind direkt auf der stake700-Plattform für ausgewählte Sportereignisse verfügbar. Gehen Sie zum Sportbereich, wählen Sie ein Ereignis mit aktiviertem Livestream und sehen Sie in Echtzeit zu.",
     "Best Slots This Month": "Beste Slots des Monats",
-    "Blog & Reviews": "Blog & Reviews"
+    "Blog & Reviews": "Blog & Reviews",
+    "games_powered_by": "Casinospiele bereitgestellt von {partner}"
   },
   "LoginDialog": {
     "already_have_an_account": "Bereits ein Konto?",
@@ -439,7 +440,9 @@
     "email_label": "E-Mail",
     "message_label": "Nachricht",
     "submit_button": "Absenden",
-    "success_message": "Nachricht erfolgreich gesendet"
+    "success_message": "Nachricht erfolgreich gesendet",
+    "error_message": "Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder schreib uns eine E-Mail.",
+    "too_many_message": "Zu viele Nachrichten. Bitte versuche es später erneut."
   },
   "FAQ": {
     "title": "Häufig Gestellte Fragen",
@@ -1607,30 +1610,65 @@
     },
     "CRYPTO GAMBLING FOUNDATION": "CRYPTO GAMBLING FOUNDATION",
     "VERIFIED OPERATOR": "VERIFIZIERTER BETREIBER",
-    "Implementation content will be displayed here": {
-      "": "Der Inhalt zur Implementierung wird hier angezeigt."
-    },
-    "Conversions content will be displayed here": {
-      "": "Der Inhalt zu Umwandlungen wird hier angezeigt."
-    },
-    "Game Events content will be displayed here": {
-      "": "Der Inhalt zu Spielereignissen wird hier angezeigt."
-    },
-    "Unhash Server Seed content will be displayed here": {
-      "": "Der Inhalt zum Entschlüsseln des Server-Seeds wird hier angezeigt."
-    },
-    "Calculation content will be displayed here": {
-      "": "Der Inhalt zur Berechnung wird hier angezeigt."
-    },
     "ProvableFairnessDesc": "Nachweisliche Fairness ermöglicht es Spielern, zu überprüfen, dass Ergebnisse fair und nicht manipuliert sind. Dies wird erreicht durch ein",
     "CommitmentSchemeDesc": "Das Commitment-Schema stellt den Einfluss des Spielers sicher, und kryptografisches Hashing garantiert die Ehrlichkeit des Casinos. Zusammen schaffen sie eine",
     "3rdPartyVerificationDesc": "stake700 Originals können auf der Website oder über Drittanbieter-Websites verifiziert werden, die den Verifizierungsprozess offen gelegt haben. Du findest sie über Google oder Community-Ressourcen.",
     "CryptoGamblingFoundationDesc": "stake700 ist ein verifizierter Betreiber im Netzwerk der Crypto Gambling Foundation. Diese Stiftung setzt sich für höchste Standards beim nachweislich fairen Glücksspiel ein und wir sind stolz, Teil dieses Netzwerks zu sein. Weitere Informationen und Einblicke findest du auf ihrer Website:",
-    "ImplementationPlaceholder": "Der Inhalt zur Implementierung wird hier angezeigt.",
-    "ConversionsPlaceholder": "Der Inhalt zu Umwandlungen wird hier angezeigt.",
-    "GameEventsPlaceholder": "Der Inhalt zu Spielereignissen wird hier angezeigt.",
-    "UnhashServerSeedPlaceholder": "Der Inhalt zum Entschlüsseln des Server-Seeds wird hier angezeigt.",
-    "CalculationPlaceholder": "Der Inhalt zur Berechnung wird hier angezeigt."
+    "impl_rng_title": "Zufallszahlengenerierung",
+    "impl_rng_desc": "Jedes Wettergebnis wird aus vier Eingaben abgeleitet: einem Server-Seed, einem Client-Seed, einer Nonce und einem Cursor. Sie werden mit der Funktion HMAC-SHA256 kombiniert, die 32 Bytes erzeugt, die ohne Kenntnis des Server-Seeds nicht vorhersagbar sind.",
+    "impl_server_title": "Server-Seed",
+    "impl_server_desc": "Der Server-Seed wird von {site} als 64 zufällige Hexadezimalzeichen erzeugt. Bevor du eine Wette platzierst, wird dir sein SHA-256-Hash angezeigt, der {site} an diesen Seed bindet, ohne ihn preiszugeben. Wenn du dein Seed-Paar wechselst, wird der ursprüngliche Server-Seed offengelegt, damit du ihn mit dem angezeigten Hash vergleichen kannst.",
+    "impl_client_title": "Client-Seed",
+    "impl_client_desc": "Der Client-Seed gehört dir. Für dein Konto wird ein zufälliger erstellt, und du kannst ihn jederzeit durch einen beliebigen Wert ersetzen. Da der Server-Seed festgelegt wird, bevor dein Client-Seed bekannt ist, kann er nicht so gewählt werden, dass er ein bestimmtes Ergebnis begünstigt.",
+    "impl_nonce_title": "Nonce",
+    "impl_nonce_desc": "Die Nonce ist ein Zähler, der bei 0 beginnt und mit jeder Wette auf das aktuelle Seed-Paar um eins steigt. Sie gibt jeder Wette eine eindeutige Eingabe, sodass dasselbe Seed-Paar jedes Mal ein neues Ergebnis liefert.",
+    "impl_cursor_title": "Cursor",
+    "impl_cursor_desc": "Eine HMAC-SHA256-Ausgabe liefert 32 Bytes, genug für 8 Zufallszahlen. Spiele, die mehr benötigen, wie Mines oder Keno, erhöhen den Rundenwert (den Cursor) um eins und hashen erneut, bis genügend Bytes erzeugt wurden.",
+    "impl_code_label": "Der Byte-Generator, den jedes Spiel verwendet:",
+    "conv_bytes_title": "Bytes zu Floats",
+    "conv_bytes_desc": "Der Generator gibt Bytes aus, jeweils eine Zahl von 0 bis 255. Je 4 Bytes werden zu einem Float zwischen 0 (einschließlich) und 1 (ausschließlich) kombiniert: Jedes Byte wird durch eine steigende Potenz von 256 geteilt und die Ergebnisse werden addiert.",
+    "conv_example_label": "Beispiel mit den Bytes 241, 42, 156 und 7:",
+    "conv_events_title": "Floats zu Spielereignissen",
+    "conv_events_desc": "Ein Float wird zu einem Spielereignis, indem er mit der Anzahl möglicher Ergebnisse multipliziert und abgerundet wird. Ein europäisches Roulette hat zum Beispiel 37 Fächer, daher ist das Gewinnfach floor(Float × 37), eine Zahl von 0 bis 36.",
+    "conv_shuffle_title": "Mischen eindeutiger Ergebnisse",
+    "conv_shuffle_desc": "Manche Spiele dürfen kein Ergebnis wiederholen, etwa Minenpositionen oder Keno-Zahlen. Hier wählt jeder Float ein Element aus der Liste der verbleibenden Optionen, das vor dem nächsten Float entfernt wird. Dieses Fisher-Yates-Mischverfahren hält jedes Ergebnis gleich wahrscheinlich.",
+    "events_intro": "Im Folgenden siehst du, wie jedes {site} Original Floats in ein Ergebnis umwandelt. Jede Formel lässt sich auf der Seite Berechnung nachvollziehen.",
+    "events_dice_desc": "Ein Float wird in einen Wurf zwischen 0,00 und 100,00 umgewandelt, was 10.001 mögliche Ergebnisse ergibt.",
+    "events_limbo_desc": "Ein Float wird in einen Multiplikator mit 1 % Hausvorteil umgewandelt. Ergebnisse unter 1,00 werden auf 1,00 angehoben.",
+    "events_roulette_desc": "Ein Float wählt eines der 37 Fächer (0 bis 36) eines europäischen Rads.",
+    "events_plinko_desc": "Für jede Pin-Reihe wird ein Float verwendet. Ein Float unter 0,5 lenkt die Kugel nach links, ein Float ab 0,5 nach rechts. Das Zielfach ist die Gesamtzahl der Bewegungen nach rechts.",
+    "events_mines_desc": "Die 25 Felder werden mit 24 Floats gemischt. Die ersten Felder in der gemischten Reihenfolge, so viele wie gewählte Minen, sind die Minenpositionen.",
+    "events_keno_desc": "Die 40 Felder werden mit 10 Floats gemischt, und die resultierenden 10 Felder sind die gezogenen Zahlen.",
+    "unhash_intro": "Solange ein Server-Seed verwendet wird, bleibt er geheim und nur sein SHA-256-Hash wird angezeigt. Der Hash bindet {site} im Voraus an den Seed, kann aber nicht umgekehrt werden, sodass niemand damit kommende Ergebnisse vorhersagen kann.",
+    "unhash_reveal_title": "Deinen Server-Seed offenlegen",
+    "unhash_reveal_desc": "Um den unverschlüsselten Server-Seed zu sehen, wechsle dein Seed-Paar. Dadurch wird das aktuelle Paar beendet, sein Server-Seed offengelegt und ein neues Paar mit einem neuen gehashten Server-Seed gestartet. Alle Wetten mit dem alten Paar können dann überprüft werden.",
+    "unhash_step_1": "Notiere den gehashten Server-Seed, der vor dem Spielen angezeigt wird.",
+    "unhash_step_2": "Platziere deine Wetten wie gewohnt.",
+    "unhash_step_3": "Wechsle dein Seed-Paar, um den ursprünglichen Server-Seed offenzulegen.",
+    "unhash_step_4": "Gib den offengelegten Seed unten ein und prüfe, ob sein Hash mit dem notierten übereinstimmt.",
+    "unhash_tool_title": "Server-Seed überprüfen",
+    "unhash_expected_label": "Gehashter Server-Seed (optional)",
+    "Server Seed": "Server-Seed",
+    "SHA-256 Hash": "SHA-256-Hash",
+    "unhash_empty": "Gib einen Server-Seed ein, um seinen Hash zu sehen.",
+    "unhash_match": "Der Hash stimmt überein. Dieser Server-Seed ist echt.",
+    "unhash_no_match": "Der Hash stimmt nicht mit diesem Server-Seed überein.",
+    "calc_intro": "Gib die Seeds und die Nonce einer beliebigen Wette ein, um ihr Ergebnis neu zu berechnen. Alles läuft in deinem Browser mit dem auf den vorherigen Seiten beschriebenen Algorithmus, und nichts wird an {site} gesendet.",
+    "Game": "Spiel",
+    "Rows": "Reihen",
+    "Mines": "Minen",
+    "Client Seed": "Client-Seed",
+    "Nonce": "Nonce",
+    "calc_nonce_invalid": "Die Nonce muss eine ganze Zahl von 0 oder höher sein.",
+    "Result": "Ergebnis",
+    "calc_result_dice": "Wurf",
+    "calc_result_limbo": "Multiplikator",
+    "calc_result_roulette": "Gewinnfach",
+    "calc_result_plinko": "Zielfach (von links, beginnend bei 0)",
+    "calc_result_mines": "Minenfelder (1 bis 25, von links nach rechts, von oben nach unten)",
+    "calc_result_keno": "Gezogene Zahlen",
+    "Hashed Server Seed": "Gehashter Server-Seed",
+    "calc_empty": "Gib einen Server-Seed, einen Client-Seed und eine Nonce ein, um das Ergebnis zu sehen."
   },
   "HelpCenter": {
     "Title": "Hilfezentrum",

@@ -6,6 +6,7 @@ import { Link } from "../common";
 import { localeState } from "@/state/localeState";
 import { RTL_LANGUAGES } from "@/config/constants";
 import { capitalize } from "@/helpers/capitalize";
+import { GAME_PARTNER } from "@/config/partners";
 
 const paymentImages = [
   { src: "/images/payments/visa.webp", alt: "Visa" },
@@ -30,6 +31,8 @@ function backToTop() {
 export const Footer = () => {
   const t = useTranslations("Footer");
   const isRTL = RTL_LANGUAGES.includes(localeState.value);
+  const [before = "", after = ""] = t("games_powered_by").split("{partner}");
+  const poweredBy = [before, after];
 
   return (
     <footer
@@ -125,7 +128,21 @@ export const Footer = () => {
 
         {/* Bottom bar */}
         <div className="mt-6 flex flex-col-reverse gap-4 border-t border-white/5 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-[var(--background-tertiary)]">{t("Copyright")}</p>
+          <div className="flex flex-col gap-1 text-xs text-[var(--background-tertiary)]">
+            <p>{t("Copyright")}</p>
+            <p>
+              {poweredBy[0]}
+              <a
+                href={GAME_PARTNER.url}
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-[var(--text-muted-color)] transition-colors hover:text-white"
+              >
+                {GAME_PARTNER.name}
+              </a>
+              {poweredBy[1]}
+            </p>
+          </div>
           <button
             type="button"
             onClick={backToTop}

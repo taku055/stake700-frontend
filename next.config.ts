@@ -76,7 +76,16 @@ function finalize(config: { module: { rules: unknown[] }; watchOptions?: object 
   });
   config.watchOptions = {
     ...(config.watchOptions ?? {}),
-    ignored: ["**/.git/**", "**/node_modules/**", "**/.next/**"],
+    ignored: [
+      "**/.git/**",
+      "**/node_modules/**",
+      "**/.next/**",
+      // Windows system files at the drive root: unreadable, only produce "Watchpack Error" noise
+      "**/pagefile.sys",
+      "**/swapfile.sys",
+      "**/hiberfil.sys",
+      "**/DumpStack.log.tmp",
+    ],
   };
   return config;
 }

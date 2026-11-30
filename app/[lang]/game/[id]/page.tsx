@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import GamePageComponent from "@/site/game";
 import GameInfo from "@/site/game/GameInfo";
-import { getGame, getInitialGames, getPostsForGame, getProviders } from "@/lib/server-data";
+import { getGame, getInitialGames, getPostsForGame, getProviders, isMissingGame } from "@/lib/server-data";
 import SeoArticle, { type SeoLinkGroup } from "@/components/Seo/SeoArticle";
 import { gameArticle, seoFill, seoSection, seoUi, siteVars } from "@/lib/seo-content";
 import { siteLinks, themeLinks } from "@/lib/seo-links";
@@ -80,7 +80,12 @@ export default async function Page({ params }: Props) {
   const { id: param } = await params;
   const { id, game, provider } = await loadGame(param);
 
-  if (!game) return <GamePageComponent gameId={id} />;
+  if (!game) {
+    // Removed or unknown game: a real 404 so search engines drop the URL
+    if (isMissingGame(id)) notFound();
+    // Backend unreachable: keep the (noindex) page rather than 404-ing a live game
+    return <GamePageComponent gameId={id} />;
+  }
 
   // One canonical URL per game: old /game/<id> links and renamed slugs redirect permanently
   const canonical = routes.game(game.id, game.name);

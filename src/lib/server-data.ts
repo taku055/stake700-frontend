@@ -26,6 +26,8 @@ const TIMEOUT_MS = 5000;
 const memo = new Map<string, { at: number; value: unknown }>();
 const inflight = new Map<string, Promise<unknown>>();
 let backendDownUntil = 0;
+/** Paths the backend just answered with 404: the thing really does not exist (vs. backend unreachable). */
+const notFoundAt = new Map<string, number>();
 /** Log each failing endpoint at most once per minute. */
 const LOG_INTERVAL_MS = 60_000;
 const lastLogged = new Map<string, number>();
@@ -57,8 +59,13 @@ async function fetchJson<T>(path: string): Promise<T | null> {
     if (!res.ok) {
       // 4xx (e.g. unknown game id) is a normal "not found", not an outage
       if (res.status >= 500) logFailure(path, `HTTP ${res.status}`);
+      if (res.status === 404) {
+        notFoundAt.set(path, Date.now());
+        if (notFoundAt.size > MAX_ENTRIES) notFoundAt.delete(notFoundAt.keys().next().value!);
+      }
       return null;
     }
+    notFoundAt.delete(path);
     return (await res.json()) as T;
   } catch (err) {
     // Next signals "render this route dynamically" by throwing from fetch; let it through
@@ -113,6 +120,12 @@ export async function findProvider(slugOrId: string) {
 
 export async function getGame(id: string): Promise<tGame | null> {
   return getJson<tGame>(`/game/${encodeURIComponent(id)}`);
+}
+
+/** True when the backend just confirmed (404) that this game does not exist or was removed. */
+export function isMissingGame(id: string): boolean {
+  const at = notFoundAt.get(`/game/${encodeURIComponent(id)}`);
+  return at !== undefined && Date.now() - at < FRESH_MS;
 }
 
 export type InitialGames = { games: tGame[]; total: number };
