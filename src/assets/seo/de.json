@@ -464,7 +464,9 @@
         "q": "Kann ich diese Slots mit Krypto spielen?",
         "a": "Ja. Jedes Spiel auf der Liste kannst du mit deinem Bitcoin- oder USDT-Guthaben am Desktop und mobil spielen."
       }
-    ]
+    ],
+    "picks_title": "Top-Empfehlungen und neue Slots",
+    "live_picks_title": "Beliebte Live-Casino-Spiele"
   },
   "promo_page": {
     "meta_title": "{name} – {headline}",

@@ -12,10 +12,11 @@ function slugs(): Map<string, string> {
 
 /**
  * Link to a provider landing page using the same slug the server routes on.
- * Before providers are loaded it falls back to the id, which the page
- * permanently redirects to the slug URL.
+ * Before providers are loaded (e.g. in server-rendered HTML) it falls back to
+ * `knownSlug`, else to the id, which the page permanently redirects to the slug URL.
+ * Hardcoded providers pass their slug so crawlers never meet a redirecting link.
  */
-export function providerHref(providerId: string): string {
+export function providerHref(providerId: string, knownSlug?: string): string {
   const id = providerId.trim();
-  return routes.provider(slugs().get(id) || id);
+  return routes.provider(slugs().get(id) || knownSlug || id);
 }

@@ -52,9 +52,9 @@ export default function LobbyGames() {
         category={"pragmatic"}
         title={t("Pragmatic") || "Pragmatic"}
         isCustom={false}
-        provider={"11858297870e9cc0faef0857094e5b320cf98cd4"}
+        provider={"3600272a307cfaa1aa4ac2fe0d23ee6f079ce4d1"}
         useImgCustom={false}
-        viewallLink={providerHref("11858297870e9cc0faef0857094e5b320cf98cd4")}
+        viewallLink={providerHref("3600272a307cfaa1aa4ac2fe0d23ee6f079ce4d1", "pragmatic-play")}
       />
       <GameGroup
         category={"nolimit"}
@@ -62,7 +62,7 @@ export default function LobbyGames() {
         isCustom={false}
         provider={"17fbedea2386ee51d7684f36f89e0876ff6be5ce"}
         useImgCustom={false}
-        viewallLink={providerHref("17fbedea2386ee51d7684f36f89e0876ff6be5ce")}
+        viewallLink={providerHref("17fbedea2386ee51d7684f36f89e0876ff6be5ce", "nolimitcity")}
       />
       {/* <GameGroup
         category={"book-of"}

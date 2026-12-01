@@ -13,11 +13,11 @@ import { ProviderMonogram, providerAccent } from "@/components/ProviderCard";
 import { providerState } from "@/state/providerState";
 
 /** Studio rows shown after the category rows (curated per-provider lists). */
-const PROVIDER_ROWS: Record<CatalogSection, { category: string; title: string; providerId: string }[]> = {
+const PROVIDER_ROWS: Record<CatalogSection, { category: string; title: string; providerId: string; slug: string }[]> = {
   casino: [
-    { category: "hacksaw", title: "Hacksaw", providerId: "6645919a6bf2f0cb6ce4b25f6f054975d443f17e" },
-    { category: "pragmatic", title: "Pragmatic", providerId: "11858297870e9cc0faef0857094e5b320cf98cd4" },
-    { category: "nolimit", title: "No Limit", providerId: "17fbedea2386ee51d7684f36f89e0876ff6be5ce" },
+    { category: "hacksaw", title: "Hacksaw", providerId: "6645919a6bf2f0cb6ce4b25f6f054975d443f17e", slug: "hacksaw" },
+    { category: "pragmatic", title: "Pragmatic", providerId: "3600272a307cfaa1aa4ac2fe0d23ee6f079ce4d1", slug: "pragmatic-play" },
+    { category: "nolimit", title: "No Limit", providerId: "17fbedea2386ee51d7684f36f89e0876ff6be5ce", slug: "nolimitcity" },
   ],
   "live-casino": [],
 };
@@ -82,7 +82,7 @@ export function SectionRows({ section }: { section: CatalogSection }) {
           isCustom={false}
           useImgCustom={false}
           provider={row.providerId}
-          viewallLink={providerHref(row.providerId)}
+          viewallLink={providerHref(row.providerId, row.slug)}
           {...providerHeader(row.providerId, row.title)}
         />
       ))}

@@ -5,9 +5,15 @@ import { translate } from "@/lib/seo";
 import { JsonLd, breadcrumbLd, itemListLd } from "@/lib/jsonld";
 import { seoFill, seoSection, seoUi } from "@/lib/seo-content";
 import { categoryLinks, siteLinks } from "@/lib/seo-links";
-import { getProviders, getTopGames } from "@/lib/server-data";
+import { getCuratedGames, getProviders, getTopGames } from "@/lib/server-data";
 import GameTiles from "@/components/Seo/GameTiles";
 import SeoArticle from "@/components/Seo/SeoArticle";
+
+const SLOT_COUNT = 24;
+const LIVE_COUNT = 12;
+/** Curated categories that fill the page while a month has little play data (back office keys). */
+const SLOT_PICKS = ["top-games", "slot-new", "trending"];
+const LIVE_PICKS = ["toptables", "tablegames"];
 
 /** "2026-11" → "November 2026" in the page language. */
 export function monthLabel(lang: Locale, month: string): string {
@@ -42,6 +48,12 @@ export default async function TopGamesPage({
   const slotGames = slots?.games ?? [];
   const liveGames = live?.games ?? [];
   const isFinal = slots?.isFinal ?? true;
+  // Too little play data (new site, start of a month): add unranked curated picks so the page is never empty
+  const showLiveRanking = liveGames.length >= 3;
+  const [slotPicks, livePicks] = await Promise.all([
+    getCuratedGames(SLOT_PICKS, slotGames.map((g) => g.id), SLOT_COUNT - slotGames.length),
+    showLiveRanking ? Promise.resolve([]) : getCuratedGames(LIVE_PICKS, [], LIVE_COUNT),
+  ]);
   const title = seoFill(copy.title, { month: label });
   const blogCopy = seoSection(lang, "blog");
 
@@ -76,7 +88,9 @@ export default async function TopGamesPage({
       </header>
 
       {slotGames.length === 0 ? (
-        <p className="py-16 text-center text-[15px] text-[var(--text-muted-color)]">{copy.empty}</p>
+        <p className={`text-center text-[15px] text-[var(--text-muted-color)] ${slotPicks.length ? "mt-6" : "py-16"}`}>
+          {copy.empty}
+        </p>
       ) : (
         <section className="mt-6">
           <h2 className="mb-4 text-[20px] font-bold text-white md:text-[22px]">
@@ -86,10 +100,24 @@ export default async function TopGamesPage({
         </section>
       )}
 
-      {liveGames.length >= 3 && (
+      {slotPicks.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-4 text-[20px] font-bold text-white md:text-[22px]">{copy.picks_title}</h2>
+          <GameTiles games={slotPicks} providers={providers} playLabel={blogCopy.play} />
+        </section>
+      )}
+
+      {showLiveRanking && (
         <section className="mt-10">
           <h2 className="mb-4 text-[20px] font-bold text-white md:text-[22px]">{seoFill(copy.live_title, { month: label })}</h2>
           <GameTiles games={liveGames} providers={providers} ranked playLabel={blogCopy.play} />
+        </section>
+      )}
+
+      {livePicks.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-4 text-[20px] font-bold text-white md:text-[22px]">{copy.live_picks_title}</h2>
+          <GameTiles games={livePicks} providers={providers} playLabel={blogCopy.play} />
         </section>
       )}
 
@@ -124,7 +152,7 @@ export default async function TopGamesPage({
           sections: [],
           faq: copy.faq.map((f) => ({ q: seoFill(f.q, { month: label }), a: seoFill(f.a, { month: label }) })),
         }}
-        links={[categoryLinks(lang, "casino"), siteLinks(lang)]}
+        links={[await categoryLinks(lang, "casino"), siteLinks(lang)]}
         faqHeading={false}
         className="mx-0 md:mx-0"
       />

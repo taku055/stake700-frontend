@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <SeoArticle
         lang={lang}
         article={pageArticle(lang, "providers", vars)}
-        links={[categoryLinks(lang, "casino"), categoryLinks(lang, "live-casino"), siteLinks(lang)]}
+        links={[await categoryLinks(lang, "casino"), await categoryLinks(lang, "live-casino"), siteLinks(lang)]}
       />
     </>
   );

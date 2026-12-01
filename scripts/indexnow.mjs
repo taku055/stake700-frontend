@@ -133,8 +133,9 @@ if (explicit.length) {
   const foreign = urls.find((u) => new URL(u).origin !== origin);
   if (foreign) {
     fail(
-      `the sitemap lists ${new URL(foreign).origin} URLs but the site is ${origin}. ` +
-        "Set NEXT_PUBLIC_SITE_DOMAIN (or NEXT_PUBLIC_SITE_URL) to the public domain in the site's environment and rebuild.",
+      `the sitemap lists ${new URL(foreign).origin} URLs but this script is set to ${origin}. ` +
+        `If ${new URL(foreign).host} is the right address, set NEXT_PUBLIC_SITE_DOMAIN="${new URL(foreign).host}" where you run this script; ` +
+        "otherwise fix it in the site's environment and rebuild.",
     );
   }
 }

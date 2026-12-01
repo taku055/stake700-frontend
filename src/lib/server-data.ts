@@ -181,6 +181,29 @@ export async function getCustomGamesSeed(perCategory = 30): Promise<tCustomGame[
   return seed;
 }
 
+/**
+ * Curated games from `categories` (in that order, display order within each), skipping
+ * `exclude` and duplicates. Fills pages whose own data is thin, e.g. an early-month ranking.
+ */
+export async function getCuratedGames(categories: string[], exclude: string[], limit: number): Promise<BlogGame[]> {
+  if (limit <= 0) return [];
+  const all = (await getCustomGames()) ?? [];
+  const seen = new Set(exclude);
+  const out: BlogGame[] = [];
+  for (const category of categories) {
+    const entries = all
+      .filter((e) => e.Game && matchesCustomCategory(e.category, category))
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    for (const { Game: g } of entries) {
+      if (!g || seen.has(g.id)) continue;
+      seen.add(g.id);
+      out.push({ id: g.id, name: g.name, img: g.img, img_custom: g.img_custom, providerId: g.providerId, gameType: g.gameType });
+      if (out.length >= limit) return out;
+    }
+  }
+  return out;
+}
+
 /** Game counts for several curated categories, keyed by backend category (null if unavailable). */
 export async function getCustomCategoryCounts(categories: string[]): Promise<Record<string, number> | null> {
   const all = await getCustomGames();

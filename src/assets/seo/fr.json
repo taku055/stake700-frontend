@@ -464,7 +464,9 @@
         "q": "Puis-je jouer à ces machines à sous en crypto ?",
         "a": "Oui. Tous les jeux de la liste se jouent avec votre solde en Bitcoin ou en USDT, sur ordinateur comme sur mobile."
       }
-    ]
+    ],
+    "picks_title": "Nos coups de cœur et nouvelles machines à sous",
+    "live_picks_title": "Jeux de casino en direct populaires"
   },
   "promo_page": {
     "meta_title": "{name} – {headline}",

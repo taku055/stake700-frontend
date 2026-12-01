@@ -39,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <SeoArticle
         lang={lang}
         article={pageArticle(lang, "home", vars)}
-        links={[siteLinks(lang), categoryLinks(lang, "casino"), themeLinks(lang), categoryLinks(lang, "live-casino"), providers]}
+        links={[siteLinks(lang), await categoryLinks(lang, "casino"), themeLinks(lang), await categoryLinks(lang, "live-casino"), providers]}
         className="mx-4 md:mx-8"
       />
     </>

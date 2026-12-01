@@ -464,7 +464,9 @@
         "q": "¿Puedo jugar a estas tragamonedas con cripto?",
         "a": "Sí. Todos los juegos de la lista se pueden jugar con tu saldo en Bitcoin o USDT desde la PC o el celular."
       }
-    ]
+    ],
+    "picks_title": "Destacados y tragamonedas nuevas",
+    "live_picks_title": "Juegos de casino en vivo populares"
   },
   "promo_page": {
     "meta_title": "{name} – {headline}",

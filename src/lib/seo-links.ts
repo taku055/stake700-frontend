@@ -4,7 +4,7 @@ import { SLOT_THEMES, type SlotTheme } from "@/config/themes";
 import { routes } from "@/config/routes";
 import { translate } from "@/lib/seo";
 import { seoUi, topProviders } from "@/lib/seo-content";
-import { getProviders } from "@/lib/server-data";
+import { getCustomCategoryCounts, getProviders } from "@/lib/server-data";
 import type { SeoLinkGroup } from "@/components/Seo/SeoArticle";
 
 /** Internal-link groups for SEO articles (crawl paths between hub pages). */
@@ -27,12 +27,16 @@ export function siteLinks(lang: Locale): SeoLinkGroup {
   };
 }
 
-export function categoryLinks(lang: Locale, section: CatalogSection): SeoLinkGroup {
+export async function categoryLinks(lang: Locale, section: CatalogSection): Promise<SeoLinkGroup> {
+  const categories = getSectionCategories(section);
+  // Curated categories with no games are noindex pages: don't link them (all stay listed if the backend is down)
+  const counts = await getCustomCategoryCounts(categories.filter((c) => c.isCustom).map((c) => c.category));
+  const visible = categories.filter((c) => !c.isCustom || !counts || (counts[c.category] ?? 0) > 0);
   return {
     title: translate(lang, `CasinoPage.${SECTION_META[section].titleKey}`),
     items: [
       { name: translate(lang, "CasinoPage.all_games"), path: routes.sectionAll(section) },
-      ...getSectionCategories(section).map((c) => ({
+      ...visible.map((c) => ({
         name: translate(lang, `CasinoPage.${c.titleKey}`),
         path: routes.category(section, c.slug),
       })),

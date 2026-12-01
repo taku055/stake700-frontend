@@ -77,7 +77,7 @@ export default async function Page({ params }: Props) {
       <SeoArticle
         lang={locale}
         article={article}
-        links={[otherProviders, categoryLinks(locale, isLive ? "live-casino" : "casino")]}
+        links={[otherProviders, await categoryLinks(locale, isLive ? "live-casino" : "casino")]}
       />
     </>
   );

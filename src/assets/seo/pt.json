@@ -464,7 +464,9 @@
         "q": "Posso jogar esses slots com cripto?",
         "a": "Sim. Todos os jogos da lista podem ser jogados com seu saldo em Bitcoin ou USDT no computador e no celular."
       }
-    ]
+    ],
+    "picks_title": "Destaques e slots novos",
+    "live_picks_title": "Jogos de cassino ao vivo populares"
   },
   "promo_page": {
     "meta_title": "{name} – {headline}",

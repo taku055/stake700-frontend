@@ -7,6 +7,8 @@ import { routes } from "@/config/routes";
 import { SECTION_META, getSectionCategories, type CatalogSection } from "@/config/catalog";
 import { providerHref } from "@/helpers/providerHref";
 import { providerState } from "@/state/providerState";
+import { customGamesState } from "@/state/customGamesState";
+import { matchesCustomCategory } from "@/config/customGameCategories";
 
 /** Sidebar + `/live-casino/games` deep links — keep in sync with active-state logic in NavigationSidebar. */
 export const SIDEBAR_EVOLUTION_PROVIDER_ID =
@@ -42,11 +44,20 @@ export const useTablist = () => {
   const pathname = useLocation();
   const user = userState.value;
   const providerMap = providerState.value.map;
+  const customGames = customGamesState.value;
   const tabList = useMemo(() => {
     const sectionLinks = (section: CatalogSection) => [
       { title: tc("Lobby"), href: routes.section(section), icon: "/images/category_logo/lobby.webp" },
       { title: tc("all_games"), href: routes.sectionAll(section), icon: SECTION_META[section].icon },
-      ...getSectionCategories(section, true).map((c) => ({
+      // Same rule as the lobby: curated categories without games are hidden (all shown until the list loads)
+      ...getSectionCategories(section, true)
+        .filter(
+          (c) =>
+            !c.isCustom ||
+            customGames.length === 0 ||
+            customGames.some((e) => e.Game && matchesCustomCategory(e.category, c.category)),
+        )
+        .map((c) => ({
         title: tc(c.titleKey, undefined, c.titleKey),
         href: routes.category(section, c.slug),
         icon: c.icon,
@@ -82,13 +93,13 @@ export const useTablist = () => {
         },
         {
           title: t("Evolution Live"),
-          href: providerHref(SIDEBAR_EVOLUTION_PROVIDER_ID),
+          href: providerHref(SIDEBAR_EVOLUTION_PROVIDER_ID, "evolution"),
           key: "evolution-live",
           navIcon: "/images/sidebar/evolution-live.webp",
         },
         {
           title: t("Pragmatic Live"),
-          href: providerHref(SIDEBAR_PRAGMATIC_PROVIDER_ID),
+          href: providerHref(SIDEBAR_PRAGMATIC_PROVIDER_ID, "pragmatic-play-live"),
           key: "pragmatic-live",
           navIcon: "/images/sidebar/pragmatic-live.webp",
         },
@@ -145,7 +156,7 @@ export const useTablist = () => {
         ];
       }
     }
-  }, [user, t, tc, providerMap]);
+  }, [user, t, tc, providerMap, customGames]);
 
   const selectedKey = useMemo(() => {
     // if you use i18n like /en/..., strip the locale prefix here if needed

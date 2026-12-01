@@ -464,7 +464,9 @@
         "q": "Bu slotları kripto ile oynayabilir miyim?",
         "a": "Evet. Listedeki tüm oyunlar masaüstünde ve mobilde Bitcoin veya USDT bakiyenizle oynanabilir."
       }
-    ]
+    ],
+    "picks_title": "Öne çıkanlar ve yeni slotlar",
+    "live_picks_title": "Popüler canlı casino oyunları"
   },
   "promo_page": {
     "meta_title": "{name} – {headline}",

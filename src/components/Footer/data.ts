@@ -16,7 +16,6 @@ export const FOOTER_LINK_DATA : Array<{
       { title: "Casino", href: "/casino" },
       { title: "Slots", href: "/casino/games" },
       { title: "Live Casino", href: "/live-casino" },
-      { title: "Sports", href: "/sports" },
       { title: "Publishers", href: "/providers" },
       { title: "Best Slots This Month", href: "/best-slots" },
     ],

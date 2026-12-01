@@ -464,7 +464,9 @@
         "q": "Can I play these slots with crypto?",
         "a": "Yes. Every game on the list can be played with your Bitcoin or USDT balance on desktop and mobile."
       }
-    ]
+    ],
+    "picks_title": "Top picks and new slots",
+    "live_picks_title": "Popular live casino games"
   },
   "promo_page": {
     "meta_title": "{name} – {headline}",

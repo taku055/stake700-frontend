@@ -105,7 +105,7 @@ export function sectionLobby(section: CatalogSection) {
           <SeoArticle
             lang={lang}
             article={pageArticle(lang, SEO_KEY[section].lobby, vars)}
-            links={[categoryLinks(lang, section), ...themeLinkGroups(lang, section), providers, siteLinks(lang)]}
+            links={[await categoryLinks(lang, section), ...themeLinkGroups(lang, section), providers, siteLinks(lang)]}
           />
         </>
       );
@@ -148,7 +148,7 @@ export function sectionAll(section: CatalogSection) {
           <SeoArticle
             lang={lang}
             article={pageArticle(lang, SEO_KEY[section].all, vars)}
-            links={[categoryLinks(lang, section), ...themeLinkGroups(lang, section), providers]}
+            links={[await categoryLinks(lang, section), ...themeLinkGroups(lang, section), providers]}
           />
         </>
       );
@@ -234,7 +234,7 @@ export function sectionCategory(section: CatalogSection) {
           <SeoArticle
             lang={lang}
             article={article}
-            links={[...themeLinkGroups(lang, section, slug), categoryLinks(lang, section), providers]}
+            links={[...themeLinkGroups(lang, section, slug), await categoryLinks(lang, section), providers]}
           />
         </>
       );
