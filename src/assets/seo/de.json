@@ -530,5 +530,22 @@
         "a": "Ja. Jedes Spiel läuft im mobilen Browser auf iOS und Android, mit denselben Funktionen wie am Desktop."
       }
     ]
+  },
+  "category_titles": {
+    "casino:top": "Top Slots – die besten Online-Slots mit Krypto",
+    "casino:trending": "Trending Slots – die angesagtesten Online-Slots",
+    "casino:new": "Neue Slots {year} – die neuesten Online-Slots",
+    "casino:popular": "Beliebte Slots – die Lieblings-Slots der Spieler",
+    "casino:jackpots": "Jackpot Slots – progressive und feste Jackpots online",
+    "casino:megaways": "Megaways Slots – Megaways-Spiele online spielen",
+    "casino:classics": "Klassische Slots – Retro-Spielautomaten online",
+    "casino:book-of": "Book-of-Slots – ägyptische Buch-Slots online",
+    "casino:bonus-buy": "Bonus-Buy-Slots – Freispiele direkt kaufen",
+    "live-casino:roulette": "Live Roulette – mit echtem Dealer online spielen",
+    "live-casino:blackjack": "Live Blackjack – mit echtem Dealer online spielen",
+    "live-casino:baccarat": "Live Baccarat – Baccarat mit Live-Dealern",
+    "live-casino:game-shows": "Live Game Shows – Glücksräder und Bonusspiele",
+    "live-casino:sic-bo": "Live Sic Bo – Würfelspiele mit Live-Dealern",
+    "live-casino:live-tables": "Live-Casino-Tische – echte Dealer rund um die Uhr"
   }
 }

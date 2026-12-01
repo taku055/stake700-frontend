@@ -530,5 +530,22 @@
         "a": "Sim. Todos os jogos funcionam no navegador do celular, em iOS e Android, com os mesmos recursos do computador."
       }
     ]
+  },
+  "category_titles": {
+    "casino:top": "Melhores Slots – Top Slots Online com Cripto",
+    "casino:trending": "Slots em Alta – Os Slots do Momento",
+    "casino:new": "Slots Novos {year} – Últimos Lançamentos Online",
+    "casino:popular": "Slots Populares – Os Favoritos dos Jogadores",
+    "casino:jackpots": "Slots de Jackpot – Jackpots Progressivos Online",
+    "casino:megaways": "Slots Megaways – Jogue Megaways Online",
+    "casino:classics": "Slots Clássicos – Caça-níqueis Retrô Online",
+    "casino:book-of": "Slots Book of – Slots Egípcios de Livro",
+    "casino:bonus-buy": "Slots com Compra de Bônus – Compre Rodadas Grátis",
+    "live-casino:roulette": "Roleta ao Vivo – Roleta com Crupiê Real Online",
+    "live-casino:blackjack": "Blackjack ao Vivo – Blackjack com Crupiê Real",
+    "live-casino:baccarat": "Bacará ao Vivo – Jogue com Crupiês ao Vivo",
+    "live-casino:game-shows": "Game Shows ao Vivo – Rodas da Sorte e Jogos Bônus",
+    "live-casino:sic-bo": "Sic Bo ao Vivo – Jogos de Dados com Crupiês",
+    "live-casino:live-tables": "Mesas de Cassino ao Vivo – Crupiês Reais 24/7"
   }
 }

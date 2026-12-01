@@ -530,5 +530,22 @@
         "a": "Evet. Tüm oyunlar iOS ve Android'de mobil tarayıcıda, masaüstündeki özelliklerin aynısıyla çalışır."
       }
     ]
+  },
+  "category_titles": {
+    "casino:top": "En İyi Slotlar – Kripto ile En İyi Online Slotlar",
+    "casino:trending": "Trend Slotlar – Şu An En Popüler Online Slotlar",
+    "casino:new": "Yeni Slotlar {year} – En Yeni Online Slot Oyunları",
+    "casino:popular": "Popüler Slotlar – Oyuncuların Favori Slotları",
+    "casino:jackpots": "Jackpot Slotları – Online Progresif Jackpotlar",
+    "casino:megaways": "Megaways Slotları – Online Megaways Oyunları",
+    "casino:classics": "Klasik Slotlar – Online Retro Slot Makineleri",
+    "casino:book-of": "Book of Slotları – Mısır Temalı Kitap Slotları",
+    "casino:bonus-buy": "Bonus Satın Alma Slotları – Ücretsiz Dönüş Satın Alın",
+    "live-casino:roulette": "Canlı Rulet – Gerçek Krupiyeyle Online Rulet",
+    "live-casino:blackjack": "Canlı Blackjack – Gerçek Krupiyeyle Online Blackjack",
+    "live-casino:baccarat": "Canlı Bakara – Canlı Krupiyelerle Bakara Oynayın",
+    "live-casino:game-shows": "Canlı Oyun Şovları – Şans Çarkları ve Bonus Oyunlar",
+    "live-casino:sic-bo": "Canlı Sic Bo – Canlı Krupiyelerle Zar Oyunları",
+    "live-casino:live-tables": "Canlı Casino Masaları – 7/24 Gerçek Krupiyeler"
   }
 }

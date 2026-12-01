@@ -13,7 +13,7 @@ const SLOT_COUNT = 24;
 const LIVE_COUNT = 12;
 /** Curated categories that fill the page while a month has little play data (back office keys). */
 const SLOT_PICKS = ["top-games", "slot-new", "trending"];
-const LIVE_PICKS = ["toptables", "tablegames"];
+const LIVE_PICKS = ["toptables", "tablegames", "live-tables", "show", "rouletteglobal", "blackjacks", "baccaratglobal"];
 
 /** "2026-11" → "November 2026" in the page language. */
 export function monthLabel(lang: Locale, month: string): string {

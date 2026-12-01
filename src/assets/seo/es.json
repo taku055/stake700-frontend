@@ -530,5 +530,22 @@
         "a": "Sí. Todos los juegos funcionan en el navegador del celular, en iOS y Android, con las mismas funciones que en la compu."
       }
     ]
+  },
+  "category_titles": {
+    "casino:top": "Mejores Tragamonedas – Top Slots Online con Cripto",
+    "casino:trending": "Tragamonedas en Tendencia – Las Más Jugadas Ahora",
+    "casino:new": "Tragamonedas Nuevas {year} – Últimos Lanzamientos",
+    "casino:popular": "Tragamonedas Populares – Las Favoritas de los Jugadores",
+    "casino:jackpots": "Tragamonedas con Jackpot – Jackpots Progresivos Online",
+    "casino:megaways": "Tragamonedas Megaways – Jugá Megaways Online",
+    "casino:classics": "Tragamonedas Clásicas – Máquinas Retro Online",
+    "casino:book-of": "Tragamonedas Book of – Slots Egipcias de Libro",
+    "casino:bonus-buy": "Tragamonedas Bonus Buy – Comprá Giros Gratis",
+    "live-casino:roulette": "Ruleta en Vivo – Ruleta con Crupier Real Online",
+    "live-casino:blackjack": "Blackjack en Vivo – Blackjack con Crupier Real",
+    "live-casino:baccarat": "Baccarat en Vivo – Jugá con Crupieres en Vivo",
+    "live-casino:game-shows": "Game Shows en Vivo – Ruedas de la Suerte y Juegos Bonus",
+    "live-casino:sic-bo": "Sic Bo en Vivo – Juegos de Dados con Crupieres",
+    "live-casino:live-tables": "Mesas de Casino en Vivo – Crupieres Reales 24/7"
   }
 }

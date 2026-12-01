@@ -530,5 +530,22 @@
         "a": "Yes. Every game runs in the mobile browser on iOS and Android, with the same features as on desktop."
       }
     ]
+  },
+  "category_titles": {
+    "casino:top": "Top Slots – Best Online Slots to Play with Crypto",
+    "casino:trending": "Trending Slots – Hottest Online Slots Right Now",
+    "casino:new": "New Slots {year} – Latest Online Slot Releases",
+    "casino:popular": "Popular Slots – Players' Favourite Online Slots",
+    "casino:jackpots": "Jackpot Slots – Progressive & Fixed Jackpots Online",
+    "casino:megaways": "Megaways Slots – Play Megaways Games Online",
+    "casino:classics": "Classic Slots – Retro Slot Machines Online",
+    "casino:book-of": "Book Slots – Egyptian 'Book of' Slot Games",
+    "casino:bonus-buy": "Bonus Buy Slots – Buy Free Spins Online",
+    "live-casino:roulette": "Live Roulette – Real Dealer Roulette Online",
+    "live-casino:blackjack": "Live Blackjack – Real Dealer Blackjack Online",
+    "live-casino:baccarat": "Live Baccarat – Play Baccarat with Live Dealers",
+    "live-casino:game-shows": "Live Game Shows – Money Wheels & Bonus Games",
+    "live-casino:sic-bo": "Live Sic Bo – Dice Games with Live Dealers",
+    "live-casino:live-tables": "Live Casino Tables – Real Dealers 24/7"
   }
 }

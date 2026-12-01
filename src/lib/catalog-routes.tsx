@@ -10,7 +10,7 @@ import type { Locale } from "@/config/i18n";
 import { buildMetadata, resolveLang, translate } from "@/lib/seo";
 import { JsonLd, breadcrumbLd, itemListLd, type Crumb } from "@/lib/jsonld";
 import SeoArticle from "@/components/Seo/SeoArticle";
-import { categoryArticle, pageArticle, siteVars, themeArticle } from "@/lib/seo-content";
+import { categoryArticle, categoryTitle, pageArticle, siteVars, themeArticle } from "@/lib/seo-content";
 import { categoryLinks, providerLinks, siteLinks, themeLinks } from "@/lib/seo-links";
 
 /**
@@ -187,7 +187,9 @@ export function sectionCategory(section: CatalogSection) {
       return buildMetadata({
         lang,
         path: routes.category(section, slug),
-        title: translate(lang, "Seo.category_title", { category: name, section: sectionName }),
+        title:
+          categoryTitle(lang, section, slug) ??
+          translate(lang, "Seo.category_title", { category: name, section: sectionName }),
         description: translate(lang, "Seo.category_description", { category: name }),
         noindex: count === 0,
       });

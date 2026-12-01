@@ -530,5 +530,22 @@
         "a": "Oui. Chaque jeu fonctionne dans le navigateur mobile sur iOS et Android, avec les mêmes fonctionnalités que sur ordinateur."
       }
     ]
+  },
+  "category_titles": {
+    "casino:top": "Meilleures machines à sous – Top slots en ligne en crypto",
+    "casino:trending": "Machines à sous tendance – Les slots du moment",
+    "casino:new": "Nouvelles machines à sous {year} – Dernières sorties",
+    "casino:popular": "Machines à sous populaires – Les préférées des joueurs",
+    "casino:jackpots": "Machines à sous jackpot – Jackpots progressifs en ligne",
+    "casino:megaways": "Machines à sous Megaways – Jouer aux Megaways en ligne",
+    "casino:classics": "Machines à sous classiques – Slots rétro en ligne",
+    "casino:book-of": "Machines à sous Book of – Slots égyptiennes en ligne",
+    "casino:bonus-buy": "Machines à sous Bonus Buy – Achetez les tours gratuits",
+    "live-casino:roulette": "Roulette en direct – Croupiers réels en ligne",
+    "live-casino:blackjack": "Blackjack en direct – Croupiers réels en ligne",
+    "live-casino:baccarat": "Baccarat en direct – Jouez avec des croupiers en direct",
+    "live-casino:game-shows": "Game shows en direct – Roues de la fortune et jeux bonus",
+    "live-casino:sic-bo": "Sic Bo en direct – Jeux de dés avec croupiers en direct",
+    "live-casino:live-tables": "Tables de casino en direct – Croupiers réels 24h/24"
   }
 }

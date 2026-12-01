@@ -100,6 +100,13 @@ export function categoryArticle(
   return fillArticle({ ...template, intro: intro ?? template.intro }, vars);
 }
 
+/** Hand-written search title for a category page, if it has one ({year} = this year). */
+export function categoryTitle(lang: Locale, section: string, slug: string): string | undefined {
+  const id = `${section}:${slug}` as keyof Content["category_titles"];
+  const title = content(lang).category_titles?.[id] ?? CONTENT.en.category_titles[id];
+  return title ? fill(title, { year: new Date().getUTCFullYear() }) : undefined;
+}
+
 export function providerArticle(lang: Locale, vars: Vars & { provider: string; count: number | string }): SeoArticleData {
   const raw = (content(lang).provider_template ?? CONTENT.en.provider_template) as RawArticle;
   return fillArticle(raw, vars);
